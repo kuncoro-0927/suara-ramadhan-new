@@ -74,8 +74,8 @@
   const BTN = {
     link: {
       base: "flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg px-4 py-2 text-xs font-medium text-white transition-colors",
-      idle: "bg-emerald-700 hover:bg-emerald-800",
-      done: "bg-emerald-700",
+      idle: "bg-ungu-tua hover:bg-ungu duration-200",
+      done: "bg-ungu-tua",
       idleHTML: "Salin",
     },
     embed: {

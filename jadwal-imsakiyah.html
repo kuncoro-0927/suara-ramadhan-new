@@ -47,8 +47,20 @@
           </div>
 
           <!-- konten 2 -->
-          <div class="w-full h-full bg-white max-w-[500px] max-h-[295px]">
-            lorem
+          <div
+            class="w-full h-full max-w-[500px] max-h-[295px] border-2 border-white rounded-2xl overflow-hidden"
+          >
+            <video
+              class="w-full h-full object-cover"
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+            >
+              <source src="assets/video/Video Project 2.mp4" type="video/mp4" />
+              Browser kamu tidak mendukung tag video.
+            </video>
           </div>
 
           <!-- konten 3 -->
@@ -147,7 +159,7 @@
         </div>
       </section>
 
-      <section class="mb-10 mt-10">
+      <section class="mb-20 mt-10">
         <div
           class="relative mx-auto w-full max-w-3xl [container-type:inline-size]"
         >
@@ -194,14 +206,78 @@
               <span data-label>Unduh gambar</span>
             </button>
 
-            <button
-              type="button"
-              data-share
-              class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#2B5DDC] px-6 py-2.5 text-sm font-medium text-white transition-all hover:brightness-110 duration-200"
-            >
-              <i class="bi bi-share" aria-hidden="true"></i>
-              Bagikan
-            </button>
+            <div class="relative inline-block" id="imsakiyah-share-wrapper">
+              <button
+                type="button"
+                id="imsakiyah-share-btn"
+                aria-haspopup="true"
+                aria-expanded="false"
+                class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#2B5DDC] px-6 py-2.5 text-sm font-medium text-white transition-all hover:brightness-110 duration-200"
+              >
+                <i class="bi bi-share" aria-hidden="true"></i>
+                Bagikan
+              </button>
+
+              <ul
+                id="imsakiyah-share-menu"
+                class="absolute left-0 z-50 mt-2 hidden w-48 overflow-hidden rounded-xl border border-gray-200 bg-white py-1 shadow-lg"
+              >
+                <li>
+                  <a
+                    id="imsakiyah-share-wa"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100"
+                  >
+                    <i
+                      class="bi bi-whatsapp text-green-500"
+                      aria-hidden="true"
+                    ></i>
+                    WhatsApp
+                  </a>
+                </li>
+                <li>
+                  <a
+                    id="imsakiyah-share-x"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100"
+                  >
+                    <i
+                      class="bi bi-twitter-x text-black"
+                      aria-hidden="true"
+                    ></i>
+                    X
+                  </a>
+                </li>
+                <li>
+                  <a
+                    id="imsakiyah-share-fb"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100"
+                  >
+                    <i
+                      class="bi bi-facebook text-blue-600"
+                      aria-hidden="true"
+                    ></i>
+                    Facebook
+                  </a>
+                </li>
+                <li>
+                  <a
+                    id="imsakiyah-share-mail"
+                    class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100"
+                  >
+                    <i
+                      class="bi bi-envelope text-gray-500"
+                      aria-hidden="true"
+                    ></i>
+                    Email
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
           <p
             id="imsakiyah-download-status"
@@ -212,8 +288,92 @@
       </section>
     </main>
 
+    <footer class="border flex flex-col text-sm">
+      <div
+        class="px-16 py-5 flex items-center justify-between bg-ungu-tua text-white"
+      >
+        <ul class="flex items-center divide-x divide-white">
+          <li class="pr-4">
+            <a
+              href="https://www.suara.com/pages/redaksi"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Redaksi</a
+            >
+          </li>
+          <li class="px-4">
+            <a
+              href="https://www.suara.com/pages/kontak"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Kontak</a
+            >
+          </li>
+          <li class="px-4">
+            <a
+              href="https://www.suara.com/pages/tentangkami"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Tentang Kami</a
+            >
+          </li>
+          <li class="px-4">
+            <a
+              href="https://www.suara.com/pages/karir"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Karir</a
+            >
+          </li>
+          <li class="px-4">
+            <a
+              href="https://www.suara.com/pages/pedomanmediasiber"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Pedoman Media Siber</a
+            >
+          </li>
+          <li class="px-4">
+            <a href="" target="_blank" rel="noopener noreferrer">Site Map</a>
+          </li>
+        </ul>
+
+        <ul class="flex items-center gap-3">
+          <li>
+            <a
+              href="https://www.instagram.com/suaradotcom"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><i class="bi bi-instagram text-xl"></i
+            ></a>
+          </li>
+          <li>
+            <a
+              href="https://x.com/suaradotcom"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><i class="bi bi-twitter-x text-xl"></i
+            ></a>
+          </li>
+          <li>
+            <a
+              href="https://www.tiktok.com/@suaradotcom"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><i class="bi bi-tiktok text-xl"></i
+            ></a>
+          </li>
+        </ul>
+      </div>
+      <div class="bg-white py-5 px-16 w-full text-center">
+        <span>© 2027 suara.com - All Rights Reserved.</span>
+      </div>
+    </footer>
+
     <script src="assets/js/city-modal.js" defer></script>
     <script src="assets/js/share-modal.js" defer></script>
+    <script src="assets/js/social-share.js" defer></script>
+    <script src="assets/js/social-share.js" defer></script>
     <script src="assets/js/data-icons.js" defer></script>
     <script src="assets/js/imsakiyah.js" defer></script>
     <script src="assets/js/imsakiyah-download.js" defer></script>

@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ungu: #480C70;
+  --color-ungu-tua: #372b3f;
+  --color-ungu: #480c70;
   --color-ungu-muda: #ded2ff;
   --color-kuning: #ffc85c;
   --color-biru: #4a3a96;
