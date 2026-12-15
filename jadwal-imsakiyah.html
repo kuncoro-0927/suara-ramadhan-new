@@ -1,11 +1,222 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jadwal Imsakiyah</title>
-</head>
-<body>
-    
-</body>
+    <link href="./assets/css/output.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    />
+  </head>
+  <body>
+    <header class="">
+      <nav class="bg-kuning py-4">
+        <ul class="flex items-center gap-16 justify-center text-sm font-medium">
+          <li>SALAM RAMADAN</li>
+          <li>CERITA RAMADAN</li>
+          <li>COMMUNITIMES RAMADAN</li>
+        </ul>
+      </nav>
+      <div class="relative h-[395px] overflow-hidden">
+        <img
+          src="/assets/images/Rectangle 491.svg"
+          alt=""
+          class="absolute inset-0 z-0 h-full w-full object-cover"
+        />
+        <img
+          src="/assets/images/imsakiyah.png"
+          alt=""
+          class="absolute inset-0 z-10 h-full w-full object-cover opacity-40"
+        />
+
+        <div class="absolute inset-0 z-20 flex items-center gap-8 px-16">
+          <!-- konten 1 -->
+          <div>
+            <span class="block text-kuning text-2xl">Time Signal Ramadan</span>
+            <h1 class="text-white text-5xl max-w-xs font-semibold">
+              Selamat Menunaikan <span class="text-kuning">Ibadah Puasa</span>
+            </h1>
+          </div>
+
+          <!-- konten 2 -->
+          <div class="w-full h-full bg-white max-w-[500px] max-h-[295px]">
+            lorem
+          </div>
+
+          <!-- konten 3 -->
+          <div class="relative">
+            <img src="/assets/images/timer.svg" alt="" class="block" />
+
+            <div
+              class="absolute text-coklat inset-0 flex flex-col items-center justify-center gap-2 text-center"
+            >
+              <span class="uppercase text-sm">
+                Maghrib untuk <br />
+                Jakarta dan Sekitarnya
+              </span>
+              <span class="text-4xl font-bold">17:35:27</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="mx-auto max-w-5xl px-4">
+        <div
+          id="jadwal-sholat"
+          data-city-id="1301"
+          class="font-jakarta mt-8 flex w-full items-center justify-center"
+        >
+          <div
+            class="flex h-auto w-full flex-col items-center justify-center rounded-3xl border border-black/20 bg-white/40 p-4 shadow-sm shadow-gray-200/70 backdrop-blur-md md:p-6"
+          >
+            <!-- Kota & tanggal -->
+            <div
+              class="flex h-auto w-full flex-col items-start gap-2 rounded-xl font-normal sm:flex-row sm:justify-between md:items-center md:gap-3"
+            >
+              <button
+                id="city-btn"
+                type="button"
+                class="group flex w-fit cursor-pointer items-center gap-2 rounded-xl border border-black/20 px-3 py-2.5 text-[#6c6c6c] transition duration-200 hover:border-ungu hover:bg-ungu-muda/40 hover:text-ungu hover:shadow-xs"
+                aria-label="Pilih kota"
+              >
+                <i
+                  class="bi bi-geo-alt-fill text-sm text-ungu duration-200"
+                  aria-hidden="true"
+                ></i>
+                <span id="city-label" class="text-xs font-medium text-ungu"
+                  >Kota Jakarta</span
+                >
+                <i
+                  class="bi bi-chevron-down text-xs text-ungu"
+                  aria-hidden="true"
+                ></i>
+              </button>
+
+              <div
+                class="flex items-center gap-2 rounded-xl border border-black/20 px-3 py-2.5"
+              >
+                <i
+                  class="bi bi-calendar-event text-sm text-ungu"
+                  aria-hidden="true"
+                ></i>
+                <span
+                  id="tanggal-label"
+                  class="text-[12px] font-medium text-[#6c6c6c]"
+                ></span>
+              </div>
+            </div>
+
+            <div
+              class="my-6 h-px w-full origin-center scale-y-50 bg-black/20"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Grid jadwal sholat (diisi oleh jadwal-sholat.js) -->
+            <div
+              id="prayer-grid"
+              class="grid w-full grid-cols-4 justify-between gap-3 md:grid-cols-8"
+              role="list"
+              aria-label="Jadwal sholat hari ini"
+            ></div>
+
+            <!-- Share / embed -->
+            <div class="mt-8 flex w-full items-center justify-end">
+              <button
+                id="share-btn"
+                type="button"
+                data-url=""
+                data-share
+                data-embed-url=""
+                class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-ungu px-4 py-2.5 text-sm font-medium text-white drop-shadow-sm drop-shadow-emerald-100 transition-colors hover:bg-ungu"
+              >
+                <i class="bi bi-share" aria-hidden="true"></i>
+                Bagikan
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-10 mt-10">
+        <div
+          class="relative mx-auto w-full max-w-3xl [container-type:inline-size]"
+        >
+          <img
+            id="imsakiyah-bg"
+            src="assets/images/jadwal-imsakiyah.png"
+            alt="Jadwal Imsyakiyah 1448 H / 2027 M"
+            class="block h-auto w-full"
+          />
+
+          <!-- Teks wilayah (pengganti teks putih di poster asli): tengah, 28,15% dari atas.
+               Ukuran font 35/1728 lebar poster = 2,03cqw. Diisi oleh imsakiyah.js -->
+          <p
+            id="imsakiyah-wilayah"
+            class="absolute inset-x-0 top-[27.22%] mx-auto w-[80%] text-center text-[2.03cqw] font-medium uppercase leading-[1.25] text-white"
+          ></p>
+
+          <!-- container = lebar bingkai, jadi satuan cqw mengikuti ukuran bingkai -->
+          <div
+            class="absolute left-[7.64%] top-[31.51%] w-[84.72%] [container-type:inline-size]"
+          >
+            <img
+              id="imsakiyah-frame"
+              src="assets/images/bingkai_tabel.png"
+              alt=""
+              class="block h-auto w-full"
+            />
+            <div
+              id="imsakiyah-body"
+              class="absolute left-[2.19%] top-[7.23%] grid h-[90.65%] w-[95.70%] grid-rows-[repeat(30,minmax(0,1fr))] font-[Roboto] text-[1.93cqw] tabular-nums text-black"
+            ></div>
+          </div>
+        </div>
+
+        <div class="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-2">
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button
+              id="imsakiyah-download"
+              type="button"
+              disabled
+              class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#BE2126] px-6 py-2.5 text-sm font-medium text-white transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <i class="bi bi-download" aria-hidden="true"></i>
+              <span data-label>Unduh gambar</span>
+            </button>
+
+            <button
+              type="button"
+              data-share
+              class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#2B5DDC] px-6 py-2.5 text-sm font-medium text-white transition-all hover:brightness-110 duration-200"
+            >
+              <i class="bi bi-share" aria-hidden="true"></i>
+              Bagikan
+            </button>
+          </div>
+          <p
+            id="imsakiyah-download-status"
+            class="text-center text-xs text-[#6c6c6c]"
+            role="status"
+          ></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/js/city-modal.js" defer></script>
+    <script src="assets/js/share-modal.js" defer></script>
+    <script src="assets/js/data-icons.js" defer></script>
+    <script src="assets/js/imsakiyah.js" defer></script>
+    <script src="assets/js/imsakiyah-download.js" defer></script>
+    <script src="assets/js/jadwal-sholat.js" defer></script>
+  </body>
 </html>
