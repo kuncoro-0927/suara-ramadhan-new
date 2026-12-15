@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ungu: #372b3f;
+  --color-kuning: #ffc85c;
+  --color-biru: #4a3a96;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
