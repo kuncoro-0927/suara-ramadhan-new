@@ -2,8 +2,8 @@
  * jadwal-sholat.js
  * Kartu jadwal sholat (vanilla JS). Butuh city-modal.js dan prayer-icons.js
  * dimuat lebih dulu.
- * Kota awal diambil dari ?city=ID, lalu data-city-id di #jadwal-sholat,
- * lalu default 1301 (Kota Jakarta).
+ * Kota awal: ?city=ID, lalu kota yang tersimpan (CityStore),
+ * lalu data-city-id di #jadwal-sholat, lalu default 1301 (Kota Jakarta).
  */
 (() => {
   "use strict";
@@ -123,7 +123,7 @@
   /* ---------- Render ---------- */
 
   function renderCity() {
-    els.cityLabel.textContent = toTitleCase(state.city.lokasi);
+    els.cityLabel.textContent = toTitleCase(state.city.lokasi) || "Memuat…";
     els.cityBtn.setAttribute(
       "aria-label",
       `Pilih kota, saat ini ${state.city.lokasi}`,
@@ -168,7 +168,7 @@
             class="relative flex flex-col items-center justify-center rounded-xl border p-4 text-center font-semibold transition-colors hover:border-ungu hover:shadow-xs ${
               isNext
                 ? "border-ungu bg-ungu-muda/40"
-                : "border-black/10"
+                : "border-black/20"
             }"
           >
             ${
@@ -178,7 +178,7 @@
             }
 
             <div class="leading-none">
-              <span class="text-[12px] font-semibold transition-colors ${
+              <span class="text-[14px] font-semibold transition-colors ${
                 isNext ? " text-ungu" : "text-[#6c6c6c]"
               }">${escapeHtml(item.name)}</span>
             </div>
@@ -219,6 +219,8 @@
 
   // Beri tahu modul lain (mis. imsakiyah.js) bahwa kota berubah
   function emitCity() {
+    // Simpan supaya kota tetap sama setelah refresh dan di halaman lain
+    if (state.city.lokasi) window.CityStore?.set(state.city);
     document.dispatchEvent(
       new CustomEvent("jadwal:city", {
         detail: { id: state.city.id, lokasi: state.city.lokasi },
@@ -249,7 +251,18 @@
   });
 
   const params = new URLSearchParams(window.location.search);
-  state.city.id = params.get("city") || root.dataset.cityId || DEFAULT_CITY_ID;
+  const saved = window.CityStore?.get();
+  const cityId =
+    params.get("city") || saved?.id || root.dataset.cityId || DEFAULT_CITY_ID;
+  state.city = {
+    id: cityId,
+    lokasi:
+      saved?.id === cityId
+        ? saved.lokasi
+        : cityId === DEFAULT_CITY_ID
+          ? "KOTA JAKARTA"
+          : "",
+  };
   state.tanggalHijri = getTanggalHijri();
 
   renderCity();

@@ -154,6 +154,7 @@
 
           <!-- konten 3 (kanan) -->
           <div
+            data-countdown
             class="w-full lg:w-auto lg:flex-1 lg:min-w-0 flex justify-center lg:justify-end"
           >
             <div
@@ -164,11 +165,16 @@
               <div
                 class="absolute inset-0 text-coklat flex flex-col items-center justify-center gap-2 text-center"
               >
-                <span class="uppercase text-sm">
-                  Maghrib untuk <br />
-                  Jakarta dan Sekitarnya
+                <span data-countdown-label class="uppercase text-sm">
+                  Memuat jadwal<br />Kota Jakarta
                 </span>
-                <span class="text-4xl lg:text-3xl font-bold">17:35:27</span>
+
+                <span
+                  data-countdown-time
+                  role="timer"
+                  class="text-4xl lg:text-3xl font-bold tabular-nums"
+                  >--:--:--</span
+                >
               </div>
             </div>
           </div>
@@ -200,7 +206,7 @@
                   class="bi bi-geo-alt-fill text-sm text-ungu duration-200"
                   aria-hidden="true"
                 ></i>
-                <span id="city-label" class="text-xs font-medium text-ungu"
+                <span id="city-label" class="text-sm font-medium text-ungu"
                   >Kota Jakarta</span
                 >
                 <i
@@ -218,7 +224,7 @@
                 ></i>
                 <span
                   id="tanggal-label"
-                  class="text-[12px] font-medium text-[#6c6c6c]"
+                  class="text-[14px] font-medium text-[#6c6c6c]"
                 ></span>
               </div>
             </div>
@@ -498,13 +504,18 @@
         btn.setAttribute("aria-expanded", isOpen);
       });
     </script>
-    <script src="assets/js/city-modal.js" defer></script>
-    <script src="assets/js/share-modal.js" defer></script>
-    <script src="assets/js/social-share.js" defer></script>
-    <script src="assets/js/social-share.js" defer></script>
-    <script src="assets/js/data-icons.js" defer></script>
-    <script src="assets/js/imsakiyah.js" defer></script>
-    <script src="assets/js/imsakiyah-download.js" defer></script>
-    <script src="assets/js/jadwal-sholat.js" defer></script>
+    <script src="assets/js/city-store.js" defer></script>
+    <script src="assets/js/countdown.js" defer></script>
+    <script src="assets/js/jadwal-imsakiyah/city-modal.js" defer></script>
+    <script src="assets/js/jadwal-imsakiyah/share-modal.js" defer></script>
+    <script src="assets/js/jadwal-imsakiyah/social-share.js" defer></script>
+    <script src="assets/js/jadwal-imsakiyah/social-share.js" defer></script>
+    <script src="assets/js/jadwal-imsakiyah/data-icons.js" defer></script>
+    <script src="assets/js/jadwal-imsakiyah/imsakiyah.js" defer></script>
+    <script
+      src="assets/js/jadwal-imsakiyah/imsakiyah-download.js"
+      defer
+    ></script>
+    <script src="assets/js/jadwal-imsakiyah/jadwal-sholat.js" defer></script>
   </body>
 </html>
