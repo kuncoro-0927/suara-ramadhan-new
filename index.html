@@ -11,34 +11,98 @@
       href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    />
   </head>
   <body class="m-0 overflow-x-hidden font-sans">
     <!-- NAVBAR -->
     <header class="fixed top-0 w-full z-50 bg-kuning">
-      <nav
-        class="mx-auto flex h-[50px] md:h-[64px] max-h-full max-w-full items-center justify-center px-3"
-      >
-        <div class="flex items-center justify-center gap-6 sm:gap-12 md:gap-20">
-          <a
-            href="#salam-ramadan"
-            class="whitespace-nowrap text-[10px] font-bold uppercase text-[#3D131E] transition hover:text-[#480C70] md:text-[14px] lg:text-[16px]"
-          >
-            Salam Ramadan
+      <nav class="top-0 inset-x-0">
+        <!-- Bar utama -->
+        <div
+          class="flex items-center justify-between px-4 py-4 sm:px-16 lg:justify-center md:px-16"
+        >
+          <!-- Logo (hanya mobile) -->
+          <a href="/" class="lg:hidden">
+            <img
+              src="assets/images/logo-suara-hati-3D131E.webp"
+              alt="Logo"
+              class="h-10 w-auto"
+            />
           </a>
 
-          <a
-            href="#cerita-ramadhan"
-            class="whitespace-nowrap text-[10px] font-bold uppercase text-[#3D131E] transition hover:text-[#480C70] md:text-[14px] lg:text-[16px]"
+          <!-- Menu desktop -->
+          <ul
+            class="hidden lg:flex items-center gap-16 justify-center text-sm font-medium"
           >
-            Cerita Ramadhan
-          </a>
+            <li><a href="#">SALAM RAMADAN</a></li>
+            <li><a href="#">CERITA RAMADAN</a></li>
+            <li><a href="#">COMMUNITIMES RAMADAN</a></li>
+          </ul>
 
-          <a
-            href="#communitimes"
-            class="whitespace-nowrap text-[10px] font-bold uppercase text-[#3D131E] transition hover:text-[#480C70] md:text-[14px] lg:text-[16px]"
+          <!-- Tombol hamburger (hanya mobile) -->
+          <button
+            id="menu-btn"
+            type="button"
+            class="lg:hidden p-2"
+            aria-label="Buka menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
           >
-            Communitimes Ramadhan
-          </a>
+            <!-- ikon hamburger -->
+            <svg
+              id="icon-open"
+              class="w-6 h-6"
+              fill="none"
+              stroke="#3D131E"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <!-- ikon close -->
+            <svg
+              id="icon-close"
+              class="w-6 h-6 hidden"
+              fill="none"
+              stroke="#3D131E"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Menu mobile -->
+        <div
+          id="mobile-menu"
+          class="hidden lg:hidden absolute inset-x-0 top-full z-50 bg-white border-t border-gray-200 shadow-lg"
+        >
+          <ul
+            class="flex flex-col px-4 py-2 sm:px-16 text-sm font-semibold text-[#3D131E]"
+          >
+            <li
+              class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
+            >
+              <a href="#" class="block">SALAM RAMADAN</a>
+              <i class="bi bi-arrow-right text-lg"></i>
+            </li>
+            <li
+              class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
+            >
+              <a href="#" class="block">CERITA RAMADAN</a>
+              <i class="bi bi-arrow-right text-lg"></i>
+            </li>
+            <li
+              class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
+            >
+              <a href="#" class="block">COMMUNITIMES RAMADAN</a>
+              <i class="bi bi-arrow-right text-lg"></i>
+            </li>
+          </ul>
         </div>
       </nav>
     </header>
@@ -47,7 +111,7 @@
     <main>
       <section
         id="beranda"
-        class="relative mt-[50px] lg:mt-[64px] w-full h-full min-h-[800px] sm:min-h-[950px] md:min-h-[1200px] lg:min-h-[750px] bg-[url('/assets/images/hero_bg_mobile.jpeg')] bg-cover bg-center bg-no-repeat lg:bg-[url('/assets/images/hero_bg_desktop.svg')] md:bg-cover lg:bg-top lg:pb-15"
+        class="relative mt-[50px] w-full h-full min-h-[800px] sm:min-h-[950px] md:min-h-[1200px] lg:min-h-[750px] bg-[url('/assets/images/hero_bg_mobile.jpeg')] bg-cover bg-center bg-no-repeat lg:bg-[url('/assets/images/hero_bg_desktop.svg')] md:bg-cover lg:bg-top lg:pb-15"
       >
         <div
           class="mx-auto flex max-w-full items-start px-10 pt-9 md:pt-[70px]"
@@ -844,6 +908,108 @@
       </section>
     </main>
 
+    <footer class="border flex flex-col text-sm">
+      <!-- pita ungu: penuh selebar layar -->
+      <div
+        class="w-full px-4 sm:px-16 lg:px-12 xl:px-16 py-5 bg-ungu-tua text-white"
+      >
+        <!-- isi: dibatasi 1380px -->
+        <div
+          class="flex flex-col w-full max-w-[1280px] mx-auto gap-y-4 md:flex-row md:gap-8 md:gap-y-0 items-start lg:items-center justify-between"
+        >
+          <ul
+            class="flex flex-wrap justify-start items-center gap-y-2 text-left"
+          >
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/redaksi"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Redaksi</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/kontak"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Kontak</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/tentangkami"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Tentang Kami</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/karir"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Karir</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/pedomanmediasiber"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Pedoman Media Siber</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a href="" target="_blank" rel="noopener noreferrer">Site Map</a>
+            </li>
+          </ul>
+
+          <ul class="flex items-center gap-3">
+            <li>
+              <a
+                href="https://www.instagram.com/suaradotcom"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="bi bi-instagram text-xl leading-none"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://x.com/suaradotcom"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="bi bi-twitter-x text-xl leading-none"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://www.tiktok.com/@suaradotcom"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="bi bi-tiktok text-xl leading-none"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-white py-5 px-16 w-full text-center">
+        <span>© 2027 suara.com - All Rights Reserved.</span>
+      </div>
+    </footer>
+
     <!-- TAB NAVIGATION CERITA RAMADHAN -->
     <script>
       document.addEventListener("DOMContentLoaded", () => {
@@ -872,6 +1038,21 @@
         });
 
         activateCategory("kasih-paham");
+      });
+    </script>
+
+    <!-- Navbar -->
+    <script>
+      const btn = document.getElementById("menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      const iconOpen = document.getElementById("icon-open");
+      const iconClose = document.getElementById("icon-close");
+
+      btn.addEventListener("click", () => {
+        const isOpen = !menu.classList.toggle("hidden");
+        iconOpen.classList.toggle("hidden", isOpen);
+        iconClose.classList.toggle("hidden", !isOpen);
+        btn.setAttribute("aria-expanded", isOpen);
       });
     </script>
   </body>
