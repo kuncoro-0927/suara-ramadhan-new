@@ -6,9 +6,9 @@
  *   Subuh   -> Maghrib  (hitung mundur ke Maghrib)
  *   Maghrib -> Imsak    (hitung mundur ke Imsak besok pagi)
  *
- * Kota mengikuti pilihan di kartu jadwal sholat. Pilihan disimpan di
- * localStorage (lihat city-store.js), jadi tetap sama setelah refresh dan di
- * halaman lain. Halaman ini tidak butuh kartu jadwal sholat.
+ * Kota mengikuti pilihan user lewat CityStore (city-store.js): tetap sama
+ * setelah refresh, di halaman lain, dan ikut berubah seketika kalau kota
+ * diganti di mana pun. Halaman ini tidak butuh kartu jadwal sholat.
  *
  * Markup (boleh lebih dari satu per halaman):
  *   <div data-countdown>
@@ -16,44 +16,24 @@
  *     <span data-countdown-time>--:--:--</span>
  *   </div>
  *
- * Urutan script: city-store.js, countdown.js, (di halaman kartu) jadwal-sholat.js
+ * Pemakaian: <script type="module" src="js/countdown.js"></script>
  */
-(() => {
-  "use strict";
+import { CityStore } from "./city-store.js";
+import { getJadwalHari } from "./api.js";
+import { title as toTitleCase } from "./utils.js";
 
+function main() {
   const roots = [...document.querySelectorAll("[data-countdown]")];
   if (!roots.length) return;
 
-  const API_BASE = "https://api.myquran.com/v2/sholat";
-  const CACHE_PREFIX = "jadwal.sched.";
   const RETRY_MS = 30000;
   const HOUR = 3600000;
   const DAY = 86400000;
   const EMPTY_TIME = "--:--:--";
-  const FALLBACK_CITY = { id: "1301", lokasi: "KOTA JAKARTA" };
 
   /* ---------- Helper ---------- */
 
   const pad2 = (n) => String(n).padStart(2, "0");
-
-  const toTitleCase = (str = "") =>
-    str.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-
-  function readJSON(key) {
-    try {
-      return JSON.parse(localStorage.getItem(key));
-    } catch {
-      return null;
-    }
-  }
-
-  function writeJSON(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch {
-      // penyimpanan penuh / mode privat: abaikan
-    }
-  }
 
   /* ---------- Zona waktu kota ---------- */
   // Jadwal dari API memakai jam setempat kota (WIB/WITA/WIT). Supaya hitung
@@ -98,44 +78,20 @@
     return Date.UTC(y, m - 1, d, h, mi) - offset * HOUR;
   };
 
-  /* ---------- Data jadwal (dengan cache localStorage) ---------- */
+  /* ---------- Data jadwal (api.js, sudah di-cache per bulan) ---------- */
 
   async function getDay(cityId, iso) {
-    const key = `${CACHE_PREFIX}${cityId}.${iso}`;
-    const cached = readJSON(key);
-    if (cached) return cached;
-
-    const res = await fetch(`${API_BASE}/jadwal/${cityId}/${iso}`);
-    const json = await res.json();
-    const data = json?.data;
-    const j = data?.jadwal;
-    if (!j?.imsak || !j?.subuh || !j?.maghrib) {
+    const d = await getJadwalHari(cityId, iso);
+    if (!d.imsak || !d.subuh || !d.maghrib) {
       throw new Error(`Jadwal ${cityId} ${iso} tidak tersedia`);
     }
-
-    const entry = {
-      imsak: j.imsak,
-      subuh: j.subuh,
-      maghrib: j.maghrib,
-      daerah: data.daerah || "",
-      lokasi: data.lokasi || "",
+    return {
+      imsak: d.imsak,
+      subuh: d.subuh,
+      maghrib: d.maghrib,
+      daerah: d.daerah,
+      lokasi: d.lokasi,
     };
-    writeJSON(key, entry);
-    return entry;
-  }
-
-  // Hapus cache hari-hari lama supaya localStorage tidak menumpuk
-  function pruneCache() {
-    try {
-      const cutoff = cityDateISO(deviceOffset(), -2);
-      Object.keys(localStorage).forEach((k) => {
-        if (k.startsWith(CACHE_PREFIX) && k.split(".").pop() < cutoff) {
-          localStorage.removeItem(k);
-        }
-      });
-    } catch {
-      // abaikan
-    }
   }
 
   /* ---------- Tampilan ---------- */
@@ -182,8 +138,7 @@
   /* ---------- State ---------- */
 
   const state = {
-    city: window.CityStore?.get() ||
-      window.CityStore?.DEFAULT || { ...FALLBACK_CITY },
+    city: CityStore.current(),
     offset: null, // jam selisih UTC untuk kota ini
     today: null, // tanggal kota saat jadwal dimuat
     days: null, // { today, tomorrow }
@@ -294,14 +249,8 @@
 
   /* ---------- Jalankan ---------- */
 
-  // Kota diganti di kartu jadwal sholat pada halaman yang sama
-  document.addEventListener("jadwal:city", (e) => setCity(e.detail));
-
-  // Kota diganti di tab/halaman lain
-  window.addEventListener("storage", (e) => {
-    if (window.CityStore && e.key === window.CityStore.KEY)
-      setCity(window.CityStore.get());
-  });
+  // Kota diganti di mana pun (kartu jadwal, kalender, tab lain)
+  CityStore.subscribe(setCity);
 
   // Kembali dari tab lain: segarkan angka segera
   document.addEventListener("visibilitychange", () => {
@@ -310,7 +259,8 @@
 
   window.Countdown = { setCity };
 
-  pruneCache();
   load();
   setInterval(tick, 1000);
-})();
+}
+
+main();

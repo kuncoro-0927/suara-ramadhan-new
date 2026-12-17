@@ -5,32 +5,18 @@
  *
  * Butuh elemen #imsakiyah-body (lihat jadwal-sholat.html).
  *
- * Otomatis : mendengarkan event "jadwal:city" dari jadwal-sholat.js.
+ * Otomatis : mengikuti kota dari CityStore (berubah di mana pun kota diganti).
  * Manual   : Imsakiyah.load("1301");
  */
-(() => {
-  "use strict";
+import { CityStore } from "../city-store.js";
+import { getJadwalBulan } from "../api.js";
+import { escapeHtml, BULAN_PENDEK, HARI_UTC as hariFmt } from "../utils.js";
 
-  const API_BASE = "https://api.myquran.com/v2/sholat";
-
+function main() {
   // Awal Ramadan 1448 H sesuai poster: 1 Ramadhan = Senin, 8 Feb 2027.
   // Ubah di sini kalau awal puasa bergeser (hasil sidang isbat) atau 29 hari.
   const RAMADAN = { start: "2027-02-08", days: 30 };
 
-  const BULAN_SINGKAT = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "Mei",
-    "Jun",
-    "Jul",
-    "Agu",
-    "Sep",
-    "Okt",
-    "Nov",
-    "Des",
-  ];
   const EMPTY = "--:--";
 
   // Lebar kolom hasil pengukuran bingkai (harus sama dengan di gambar)
@@ -41,31 +27,10 @@
   const wilayah = document.getElementById("imsakiyah-wilayah"); // opsional
   if (!body) return;
 
-  const monthCache = new Map(); // "kota-tahun-bulan" -> array jadwal
   let requestId = 0;
   let loadedCityId = null;
 
   /* ---------- Helper ---------- */
-
-  const pad = (n) => String(n).padStart(2, "0");
-
-  const escapeHtml = (str = "") =>
-    String(str).replace(
-      /[&<>"']/g,
-      (c) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        })[c],
-    );
-
-  const hariFmt = new Intl.DateTimeFormat("id-ID", {
-    weekday: "long",
-    timeZone: "UTC",
-  });
 
   // Semua tanggal Ramadan, dihitung dalam UTC supaya bebas efek zona waktu
   function ramadanDates() {
@@ -78,37 +43,15 @@
 
   const isoOf = (date) => date.toISOString().slice(0, 10);
 
-  // Pakai field "date" (YYYY-MM-DD) kalau ada; kalau tidak, ambil dari
-  // "tanggal" yang formatnya "Hari, dd/mm/yyyy".
-  function isoFromItem(item) {
-    if (item.date && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) return item.date;
-    const m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(item.tanggal || "");
-    return m ? `${m[3]}-${pad(m[2])}-${pad(m[1])}` : null;
-  }
-
-  /* ---------- Data ---------- */
-
-  async function fetchMonth(cityId, year, month) {
-    const key = `${cityId}-${year}-${pad(month)}`;
-    if (monthCache.has(key)) return monthCache.get(key);
-
-    const res = await fetch(
-      `${API_BASE}/jadwal/${cityId}/${year}/${pad(month)}`,
-    );
-    const json = await res.json();
-    const list = json?.data?.jadwal;
-    if (!Array.isArray(list)) throw new Error(`Jadwal ${key} tidak tersedia`);
-
-    monthCache.set(key, list);
-    return list;
-  }
-
   /* ---------- Render ---------- */
 
   // Teks di bawah judul poster, mis. "Untuk wilayah KOTA JAKARTA"
   // (kapital diatur lewat kelas CSS "uppercase" di HTML)
   function setWilayah(lokasi) {
-    if (wilayah) wilayah.textContent = lokasi ? `Untuk wilayah ${lokasi} dan sekitarnya` : "";
+    if (wilayah)
+      wilayah.textContent = lokasi
+        ? `Untuk wilayah ${lokasi} dan sekitarnya`
+        : "";
   }
 
   function setMessage(text) {
@@ -152,7 +95,7 @@
     const results = await Promise.allSettled(
       months.map((ym) => {
         const [y, m] = ym.split("-").map(Number);
-        return fetchMonth(cityId, y, m);
+        return getJadwalBulan(cityId, y, m);
       }),
     );
     if (id !== requestId) return; // kota sudah diganti, abaikan hasil lama
@@ -160,10 +103,7 @@
     const byDate = new Map();
     results.forEach((r) => {
       if (r.status !== "fulfilled") return;
-      r.value.forEach((item) => {
-        const iso = isoFromItem(item);
-        if (iso) byDate.set(iso, item);
-      });
+      r.value.jadwal.forEach((item) => byDate.set(item.date, item));
     });
 
     if (byDate.size === 0) {
@@ -176,7 +116,7 @@
         const item = byDate.get(isoOf(d)) || {};
         return [
           `${i + 1} Ramadhan`,
-          `${hariFmt.format(d)}, ${d.getUTCDate()} ${BULAN_SINGKAT[d.getUTCMonth()]}`,
+          `${hariFmt.format(d)}, ${d.getUTCDate()} ${BULAN_PENDEK[d.getUTCMonth()]}`,
           item.imsak || EMPTY,
           item.subuh || EMPTY,
           item.dzuhur || EMPTY,
@@ -188,11 +128,16 @@
     );
   }
 
-  // Event bisa datang lagi dengan kota yang sama (hanya nama lokasinya yang
-  // baru terisi), jadi jadwal dimuat ulang hanya kalau id kotanya berubah.
-  document.addEventListener("jadwal:city", (e) => {
-    setWilayah(e.detail.lokasi);
-    if (e.detail.id !== loadedCityId) load(e.detail.id);
-  });
+  // Dipanggil lagi dengan kota yang sama kalau hanya nama lokasinya yang baru
+  // terisi, jadi jadwal dimuat ulang hanya kalau id kotanya berubah.
+  function ikutKota(kota) {
+    setWilayah(kota.lokasi);
+    if (kota.id !== loadedCityId) load(kota.id);
+  }
+  CityStore.subscribe(ikutKota);
+  ikutKota(CityStore.current());
+
   window.Imsakiyah = { load, setWilayah };
-})();
+}
+
+main();

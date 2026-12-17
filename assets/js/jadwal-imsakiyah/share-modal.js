@@ -7,18 +7,17 @@
  *            nilai bawaan.
  * Manual   : ShareModal.open({ url, embedUrl });  ShareModal.close();
  *
- * Nilai bawaan mengikuti kota yang sedang dipilih (event "jadwal:city" dari
- * jadwal-sholat.js):
+ * Nilai bawaan mengikuti kota yang sedang dipilih (CityStore):
  *   tautan = halaman ini + ?city=ID
  *   embed  = <origin>/jadwal-sholat?city=ID   (ubah EMBED_PATH kalau berbeda)
  */
-(() => {
-  "use strict";
+import { CityStore } from "../city-store.js";
 
+function main() {
   const EMBED_PATH = "/jadwal-imsakiyah";
   const COPIED_MS = 2000;
 
-  let currentCityId = null;
+  let currentCityId = CityStore.current().id;
   let root = null;
   let els = {};
 
@@ -208,8 +207,8 @@
 
   /* ---------- Pemicu ---------- */
 
-  document.addEventListener("jadwal:city", (e) => {
-    currentCityId = e.detail.id;
+  CityStore.subscribe((city) => {
+    currentCityId = city.id;
   });
 
   document.addEventListener("click", (e) => {
@@ -222,4 +221,6 @@
   });
 
   window.ShareModal = { open, close };
-})();
+}
+
+main();

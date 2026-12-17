@@ -1,31 +1,22 @@
 /**
  * jadwal-sholat.js
- * Kartu jadwal sholat (vanilla JS). Butuh city-modal.js dan prayer-icons.js
- * dimuat lebih dulu.
- * Kota awal: ?city=ID, lalu kota yang tersimpan (CityStore),
- * lalu data-city-id di #jadwal-sholat, lalu default 1301 (Kota Jakarta).
+ * Kartu jadwal sholat. Kota diambil dan disimpan lewat CityStore
+ * (?city=ID, lalu kota tersimpan, lalu data-city-id di #jadwal-sholat, lalu
+ * Jakarta), dan kartu ikut berubah kalau kota diganti di tempat lain.
  */
-(() => {
-  "use strict";
+import { CityStore } from "../city-store.js";
+import { openCityModal } from "../city-modal.js";
+import { getJadwalHari } from "../api.js";
+import {
+  title as toTitleCase,
+  escapeHtml,
+  BULAN,
+  formatHijri,
+} from "../utils.js";
+import { PrayerIcons } from "./data-icons.js";
 
-  const API_BASE = "https://api.myquran.com/v2/sholat";
-  const DEFAULT_CITY_ID = "1301";
+function main() {
   const TICK_MS = 30000;
-
-  const BULAN = [
-    "Januari",
-    "Februari",
-    "Maret",
-    "April",
-    "Mei",
-    "Juni",
-    "Juli",
-    "Agustus",
-    "September",
-    "Oktober",
-    "November",
-    "Desember",
-  ];
 
   // key = nama field di respons API, icon = kunci di PrayerIcons (prayer-icons.js)
   const PRAYERS = [
@@ -43,26 +34,10 @@
     const key = String(item.icon || item.name || "")
       .toLowerCase()
       .trim();
-    return window.PrayerIcons?.[key] ?? null;
+    return PrayerIcons[key] ?? null;
   };
 
   /* ---------- Helper ---------- */
-
-  const toTitleCase = (str = "") =>
-    str.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-
-  const escapeHtml = (str = "") =>
-    String(str).replace(
-      /[&<>"']/g,
-      (c) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        })[c],
-    );
 
   const toMinutes = (t) => {
     if (!t) return null;
@@ -79,23 +54,13 @@
     return `${d.getFullYear()}-${mm}-${dd}`;
   };
 
-  // Tanggal Hijriyah dari Intl (kalender Umm al-Qura). Bisa selisih ±1 hari
-  // dari penetapan Kemenag; ganti fungsi ini jika punya sumber lain.
+  // Hari + tanggal Hijriah (utils.js, ikut HIJRI_OFFSET)
   function getTanggalHijri(date = new Date()) {
     const hari = new Intl.DateTimeFormat("id-ID", { weekday: "long" }).format(
       date,
     );
-    let hijri = "";
-    try {
-      hijri = new Intl.DateTimeFormat("id-u-ca-islamic-umalqura", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }).format(date);
-    } catch {
-      hijri = "";
-    }
-    return { hari, hijri };
+    const ms = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+    return { hari, hijri: formatHijri(ms) };
   }
 
   /* ---------- State & elemen ---------- */
@@ -113,7 +78,7 @@
   const state = {
     jadwal: null,
     tanggalHijri: null,
-    city: { id: DEFAULT_CITY_ID, lokasi: "KOTA JAKARTA" },
+    city: CityStore.current(),
     nowMinutes: null,
   };
 
@@ -166,9 +131,7 @@
             role="listitem"
             aria-label="${escapeHtml(label)}"
             class="relative flex flex-col items-center justify-center rounded-xl border p-4 text-center font-semibold transition-colors hover:border-ungu hover:shadow-xs ${
-              isNext
-                ? "border-ungu bg-ungu-muda/40"
-                : "border-black/20"
+              isNext ? "border-ungu bg-ungu-muda/40" : "border-black/20"
             }"
           >
             ${
@@ -200,39 +163,29 @@
   async function loadJadwal() {
     const id = ++jadwalRequestId;
     try {
-      const res = await fetch(
-        `${API_BASE}/jadwal/${state.city.id}/${todayISO()}`,
-      );
-      const json = await res.json();
+      const hari = await getJadwalHari(state.city.id, todayISO());
       if (id !== jadwalRequestId) return;
 
-      state.jadwal = json.data.jadwal;
-      if (json.data.lokasi) state.city.lokasi = json.data.lokasi;
+      state.jadwal = hari;
+      if (hari.lokasi) state.city.lokasi = hari.lokasi;
     } catch {
       if (id !== jadwalRequestId) return;
       state.jadwal = null;
     }
     renderCity();
     renderPrayers();
-    emitCity(); // nama lokasi dari API sudah terisi
+    CityStore.set(state.city); // simpan; nama lokasi dari API sudah terisi
   }
 
-  // Beri tahu modul lain (mis. imsakiyah.js) bahwa kota berubah
-  function emitCity() {
-    // Simpan supaya kota tetap sama setelah refresh dan di halaman lain
-    if (state.city.lokasi) window.CityStore?.set(state.city);
-    document.dispatchEvent(
-      new CustomEvent("jadwal:city", {
-        detail: { id: state.city.id, lokasi: state.city.lokasi },
-      }),
-    );
-  }
-
-  function handleCitySelect(city) {
-    state.city = { id: city.id, lokasi: city.lokasi };
+  // Dipanggil CityStore tiap kota berubah (dari modal, kalender, atau tab lain)
+  function handleCityChange(city) {
+    const sameCity = city.id === state.city.id;
+    state.city = {
+      id: city.id,
+      lokasi: city.lokasi || (sameCity ? state.city.lokasi : ""),
+    };
     renderCity();
-    loadJadwal();
-    emitCity();
+    if (!sameCity) loadJadwal();
   }
 
   function tick() {
@@ -244,25 +197,18 @@
   /* ---------- Init ---------- */
 
   els.cityBtn.addEventListener("click", () => {
-    window.CityModal.open({
+    openCityModal({
       currentCity: state.city.lokasi,
-      onSelect: handleCitySelect,
+      onSelect: (city) => CityStore.set(city), // hasilnya ditangani handleCityChange
     });
   });
+  CityStore.subscribe(handleCityChange);
 
-  const params = new URLSearchParams(window.location.search);
-  const saved = window.CityStore?.get();
-  const cityId =
-    params.get("city") || saved?.id || root.dataset.cityId || DEFAULT_CITY_ID;
-  state.city = {
-    id: cityId,
-    lokasi:
-      saved?.id === cityId
-        ? saved.lokasi
-        : cityId === DEFAULT_CITY_ID
-          ? "KOTA JAKARTA"
-          : "",
-  };
+  // Kota awal: CityStore (sudah memuat ?city=ID dan pilihan tersimpan);
+  // data-city-id hanya dipakai kalau user belum pernah memilih.
+  if (!CityStore.get() && root.dataset.cityId) {
+    state.city = { id: root.dataset.cityId, lokasi: "" };
+  }
   state.tanggalHijri = getTanggalHijri();
 
   renderCity();
@@ -271,5 +217,6 @@
   tick();
   setInterval(tick, TICK_MS);
   loadJadwal();
-  emitCity();
-})();
+}
+
+main();
