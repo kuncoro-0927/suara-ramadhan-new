@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator Zakat</title>
+    <link href="./assets/css/output.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    />
+  </head>
+  <body class="m-0 overflow-x-hidden font-sans">
+    <!-- NAVBAR -->
+    <header class="fixed top-0 w-full z-50 bg-kuning">
+      <nav class="top-0 inset-x-0">
+        <!-- Bar utama -->
+        <div
+          class="flex items-center justify-between px-4 py-4 sm:px-16 lg:justify-center md:px-16"
+        >
+          <!-- Logo (hanya mobile) -->
+          <a href="/" class="lg:hidden">
+            <img
+              src="assets/images/logo-suara-hati-3D131E.webp"
+              alt="Logo"
+              class="h-10 w-auto"
+            />
+          </a>
+
+          <!-- Menu desktop -->
+          <ul
+            class="hidden lg:flex items-center gap-16 justify-center text-sm font-bold"
+          >
+            <li><a href="/#salam-ramadan">SALAM RAMADHAN</a></li>
+            <li><a href="/#cerita-ramadhan">CERITA RAMADHAN</a></li>
+            <li><a href="/#communitimes">COMMUNITIMES RAMADHAN</a></li>
+          </ul>
+
+          <!-- Tombol hamburger (hanya mobile) -->
+          <button
+            id="menu-btn"
+            type="button"
+            class="lg:hidden p-2"
+            aria-label="Buka menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <!-- ikon hamburger -->
+            <svg
+              id="icon-open"
+              class="w-6 h-6"
+              fill="none"
+              stroke="#3D131E"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <!-- ikon close -->
+            <svg
+              id="icon-close"
+              class="w-6 h-6 hidden"
+              fill="none"
+              stroke="#3D131E"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Menu mobile -->
+        <div
+          id="mobile-menu"
+          class="hidden lg:hidden absolute inset-x-0 top-full z-50 bg-white border-t border-gray-200 shadow-lg"
+        >
+          <ul
+            class="flex flex-col px-4 py-2 sm:px-16 text-sm font-semibold text-[#3D131E]"
+          >
+            <li
+              class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
+            >
+              <a href="/#salam-ramadan" class="block">SALAM RAMADHAN</a>
+              <i class="bi bi-arrow-right text-lg"></i>
+            </li>
+            <li
+              class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
+            >
+              <a href="/#cerita-ramadhan" class="block">CERITA RAMADHAN</a>
+              <i class="bi bi-arrow-right text-lg"></i>
+            </li>
+            <li
+              class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
+            >
+              <a href="/#communitimes" class="block">COMMUNITIMES RAMADHAN</a>
+              <i class="bi bi-arrow-right text-lg"></i>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section
+        class="relative mt-[70px] overflow-hidden bg-[url('/assets/images/bg_hero_kalkulator_zakat.svg'),linear-gradient(to_right,#2D1C47,#501E6D)] bg-cover bg-center bg-no-repeat md:mt-[50px]"
+      >
+        <div
+          class="mx-auto grid max-w-[1024px] grid-cols-1 px-16 md:px-20 lg:min-h-[400px] md:grid-cols-2"
+        >
+          <!-- KIRI: TEKS -->
+          <div
+            class="relative z-10 self-center pt-10 pb-6 text-center text-white md:p-0 md:text-left"
+          >
+            <h1
+              class="text-[32px] font-bold uppercase leading-[1.2] sm:text-4xl lg:text-[46px]"
+            >
+              Kalkulator
+              <span class="block text-kuning">Zakat</span>
+            </h1>
+
+            <p
+              class="mx-auto mt-4 max-w-[320px] text-sm leading-normal sm:text-base md:mx-0 lg:text-[18px]"
+            >
+              Hitung Kewajiban Zakat dengan mudah dan sesuai ketentuan agar
+              Ibadah Ramadan makin sempurna
+            </p>
+          </div>
+
+          <!-- KANAN: GAMBAR KALKULATOR -->
+          <div
+            class="pointer-events-none flex min-w-0 items-end justify-center md:justify-end"
+          >
+            <img
+              src="/assets/images/kalkulator-zakat_hero.svg"
+              alt="Tangan menghitung zakat dengan kalkulator"
+              class="block h-[250px] w-full object-contain object-bottom sm:h-[300px] md:h-[320px] md:object-right-bottom lg:h-[380px]"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ZAKAT CALCULATOR SECTION -->
+      <section class="bg-[#F1EBFF] px-4 py-12 sm:px-16 lg:px-32">
+        <div
+          class="mx-auto rounded-[18px] bg-white p-5 shadow-[0_5px_15px_rgba(0,0,0,0.12)] sm:p-8 md:rounded-[20px] md:p-10"
+        >
+          <div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-[50px]">
+            <!-- LEFT: CALCULATOR FORM -->
+            <div>
+              <!-- Heading -->
+              <div
+                class="flex items-center gap-4 border-b border-[#8C74CB] pb-3"
+              >
+                <img
+                  src="./assets/images/icon_title_kalkulator_zakat.svg"
+                  alt="icon title kalkulator zakat"
+                  class="w-[50px] h-[45px] md:w-[60px] md:h-[50px]"
+                />
+
+                <div>
+                  <h2
+                    class="text-[20px] font-bold leading-tight text-[#372B3F] sm:text-[25px]"
+                  >
+                    Hitung Zakat
+                  </h2>
+
+                  <p class="text-sm font-normal text-[#372B3F] sm:text-base">
+                    Maal dan Profesi
+                  </p>
+                </div>
+              </div>
+
+              <!-- Form -->
+              <form id="zakatForm" class="mt-7">
+                <!-- Total Pendapatan -->
+                <div class="mb-5">
+                  <label
+                    for="totalIncome"
+                    class="mb-3 block text-center text-sm font-semibold text-[#372B3F]"
+                  >
+                    Total Pendapatan / Harta
+                  </label>
+
+                  <div
+                    class="flex h-12 items-center overflow-hidden rounded-xl border border-[#DCD5F2] bg-white px-4 transition focus-within:border-ungu focus-within:ring-2 focus-within:ring-ungu/10"
+                  >
+                    <span class="text-base font-medium text-[#CDCDCD]">
+                      Rp
+                    </span>
+
+                    <input
+                      type="text"
+                      id="totalIncome"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="0"
+                      class="h-full w-full border-0 bg-transparent px-3 text-base font-medium text-[#372B3F5] outline-none placeholder:text-[#CDCDCD]"
+                    />
+                  </div>
+                </div>
+
+                <!-- Potongan -->
+                <div class="mb-6">
+                  <label
+                    for="deduction"
+                    class="mb-3 block text-center text-sm font-semibold text-[#372B3F]"
+                  >
+                    Potongan (Hutang/Kebutuhan Pokok)
+                  </label>
+
+                  <div
+                    class="flex h-12 items-center overflow-hidden rounded-xl border border-[#DCD5F2] bg-white px-4 transition focus-within:border-ungu focus-within:ring-2 focus-within:ring-ungu/10"
+                  >
+                    <span class="text-base font-medium text-[#CDCDCD]">
+                      Rp
+                    </span>
+
+                    <input
+                      type="text"
+                      id="deduction"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="0"
+                      class="h-full w-full border-0 bg-transparent px-3 text-base font-medium text-[#372B3F5] outline-none placeholder:text-[#CDCDCD]"
+                    />
+                  </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button
+                  type="submit"
+                  class="flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#42118D] text-sm font-bold text-white shadow-sm transition hover:brightness-110 active:scale-[0.99] cursor-pointer"
+                >
+                  <img
+                    src="./assets/images/icon_hitung_zakat.svg"
+                    alt="icon hitung zakat"
+                    class="w-[28px] h-[23px]"
+                  />
+                  Hitung Zakat
+                </button>
+
+                <p
+                  id="formError"
+                  class="mt-3 hidden text-center text-xs font-medium text-red-600"
+                  role="alert"
+                ></p>
+              </form>
+            </div>
+
+            <!--  RIGHT: CALCULATION RESULT -->
+            <div class="flex items-center">
+              <div
+                class="w-full rounded-xl bg-[#F4EEFF] px-6 py-7 sm:px-8 sm:py-8"
+              >
+                <h3 class="font-bold text-md text-[#372B3F] lg:text-lg">
+                  Hasil Perhitungan Zakat
+                </h3>
+
+                <p class="mt-5 text-sm font-medium text-[#403747]">
+                  Zakat yang harus dibayarkan
+                </p>
+
+                <!-- Result -->
+                <div class="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span
+                    id="zakatResult"
+                    class="text-[32px] font-bold leading-tight tracking-tight text-[#480C70] lg:text-[40px]"
+                    aria-live="polite"
+                  >
+                    Rp 0
+                  </span>
+
+                  <span class="text-base font-bold text-[#372B3F]">
+                    /bulan
+                  </span>
+                </div>
+
+                <!-- Information -->
+                <div
+                  class="mt-5 flex items-center gap-4 rounded-xl bg-[#E9DFFA] px-4 py-4 sm:px-5"
+                >
+                  <img
+                    src="./assets/images/icon_information.svg"
+                    alt="icon Information"
+                    class="w-[18px] h-[18px]"
+                  />
+
+                  <p
+                    id="zakatInfo"
+                    class="text-xs leading-[1.4] text-[#372B3F] sm:text-sm"
+                  >
+                    Perhitungan berdasarkan ketentuan zakat mal 2,5% dengan
+                    nisab setara dengan 85 gram Emas.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border flex flex-col text-sm">
+      <!-- pita ungu: penuh selebar layar -->
+      <div
+        class="w-full px-4 sm:px-16 lg:px-12 xl:px-16 py-5 bg-ungu-tua text-white"
+      >
+        <!-- isi: dibatasi 1380px -->
+        <div
+          class="flex flex-col w-full max-w-[1280px] mx-auto gap-y-4 md:flex-row md:gap-8 md:gap-y-0 items-start lg:items-center justify-between"
+        >
+          <ul
+            class="flex flex-wrap justify-start items-center gap-y-2 text-left"
+          >
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/redaksi"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Redaksi</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/kontak"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Kontak</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/tentangkami"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Tentang Kami</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/karir"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Karir</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/pedomanmediasiber"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Pedoman Media Siber</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a href="" target="_blank" rel="noopener noreferrer">Site Map</a>
+            </li>
+          </ul>
+
+          <ul class="flex items-center gap-3">
+            <li>
+              <a
+                href="https://www.instagram.com/suaradotcom"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="bi bi-instagram text-xl leading-none"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://x.com/suaradotcom"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="bi bi-twitter-x text-xl leading-none"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://www.tiktok.com/@suaradotcom"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="bi bi-tiktok text-xl leading-none"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-white py-5 px-16 w-full text-center">
+        <span>© 2027 suara.com - All Rights Reserved.</span>
+      </div>
+    </footer>
+
+    <!-- Kalkulator JS -->
+    <script>
+      const INCOME_NISAB = 7640144;
+      const ZAKAT_RATE = 0.025;
+      const zakatForm = document.getElementById("zakatForm");
+      const totalIncomeInput = document.getElementById("totalIncome");
+      const deductionInput = document.getElementById("deduction");
+      const zakatResult = document.getElementById("zakatResult");
+      const zakatInfo = document.getElementById("zakatInfo");
+      const formError = document.getElementById("formError");
+
+      // Format angka menjadi Rupiah
+      function formatRupiah(value) {
+        return new Intl.NumberFormat("id-ID", {
+          maximumFractionDigits: 0,
+        }).format(value);
+      }
+
+      // Mengambil angka dari input
+      function getNumericValue(value) {
+        return Number(value.replace(/\D/g, "")) || 0;
+      }
+
+      // Format input secara otomatis
+      function formatInput(input) {
+        input.addEventListener("input", function () {
+          const numericValue = getNumericValue(this.value);
+
+          this.value = numericValue > 0 ? formatRupiah(numericValue) : "";
+
+          formError.classList.add("hidden");
+        });
+      }
+
+      formatInput(totalIncomeInput);
+      formatInput(deductionInput);
+
+      // Perhitungan zakat
+      zakatForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const totalIncome = getNumericValue(totalIncomeInput.value);
+        const deduction = getNumericValue(deductionInput.value);
+
+        if (totalIncome <= 0) {
+          formError.textContent =
+            "Silakan masukkan total pendapatan atau harta terlebih dahulu.";
+          formError.classList.remove("hidden");
+          totalIncomeInput.focus();
+          return;
+        }
+
+        if (deduction > totalIncome) {
+          formError.textContent =
+            "Potongan tidak boleh lebih besar dari total pendapatan.";
+          formError.classList.remove("hidden");
+          deductionInput.focus();
+          return;
+        }
+
+        formError.classList.add("hidden");
+
+        const netIncome = totalIncome - deduction;
+
+        // Cek nisab
+        if (netIncome >= INCOME_NISAB) {
+          const zakat = netIncome * ZAKAT_RATE;
+
+          zakatResult.textContent = "Rp " + formatRupiah(zakat);
+
+          zakatInfo.textContent =
+            "Pendapatan bersih telah mencapai nisab Rp " +
+            formatRupiah(INCOME_NISAB) +
+            " per bulan. Zakat dihitung sebesar 2,5% dari pendapatan bersih.";
+        } else {
+          zakatResult.textContent = "Rp 0";
+
+          zakatInfo.textContent =
+            "Pendapatan bersih belum mencapai nisab Rp " +
+            formatRupiah(INCOME_NISAB) +
+            " per bulan. Berdasarkan acuan ini, belum wajib membayar zakat penghasilan.";
+        }
+      });
+    </script>
+
+    <!-- Navbar Js -->
+    <script>
+      const btn = document.getElementById("menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      const iconOpen = document.getElementById("icon-open");
+      const iconClose = document.getElementById("icon-close");
+
+      btn.addEventListener("click", () => {
+        const isOpen = !menu.classList.toggle("hidden");
+        iconOpen.classList.toggle("hidden", isOpen);
+        iconClose.classList.toggle("hidden", !isOpen);
+        btn.setAttribute("aria-expanded", isOpen);
+      });
+    </script>
+  </body>
+</html>
