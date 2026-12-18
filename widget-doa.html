@@ -108,7 +108,7 @@
       </div>
     </nav>
     <header class="">
-      <div class="relative h-[700px] lg:h-[395px] overflow-hidden">
+      <div class="relative h-[600px] lg:h-[395px] overflow-hidden">
         <img
           src="/assets/images/Rectangle 491.svg"
           alt=""
@@ -129,18 +129,19 @@
           class="absolute inset-y-0 inset-x-4 sm:inset-x-16 md:inset-x-16 lg:inset-x-12 xl:inset-x-16 mx-auto max-w-[1280px] z-20 flex w-fit flex-col justify-center lg:justify-start lg:flex-row items-stretch lg:items-center gap-10 lg:gap-8"
         >
           <!-- konten 1 (kiri) -->
-          <div class="w-full lg:w-auto lg:flex-1 lg:min-w-0">
+          <div class="w-fit mx-6 mt-20 lg:mt-0 lg:w-auto lg:flex-1 lg:min-w-0">
             <h1 class="text-white text-4xl xl:text-5xl font-semibold">
               Widget <span class="text-kuning">Doa</span>
             </h1>
-            <span class="block text-white text-sm lg:max-w-xs"
+            <span
+              class="block text-white text-sm sm:text-lg max-w-[90%] lg:max-w-xs"
               >Baca, dengarkan dan pelajari Al-Qur’an kapan saja dan di mana
               saja</span
             >
           </div>
 
           <!-- konten 2 (kanan) -->
-          <div class="mt-auto lg:mt-0 lg:self-end">
+          <div class="mt-auto lg:mt-0 mx-auto lg:self-end">
             <img
               class="block w-full max-w-[368px] h-auto"
               src="assets/images/pray/hero2.png"
@@ -151,21 +152,24 @@
       </div>
     </header>
 
-    <main class="min-h-screen bg-[#F1EBFF]">
+    <main data-embed-path="self" data-share-city="off" class="bg-[#F1EBFF]">
       <!-- BUTTON MENU -->
-      <section class="px-16 py-12 mx-auto flex flex-col gap-10">
+      <section
+        class="px-4 sm:px-16 lg:px-12 xl:px-16 py-6 lg:py-12 mx-auto flex flex-col gap-10"
+      >
         <div
-          class="flex items-center max-w-4xl justify-between w-full gap-4 mx-auto"
+          class="grid grid-cols-3 lg:grid-cols-6 w-full lg:max-w-4xl gap-2 sm:gap-4 mx-auto"
         >
           <button
             type="button"
             data-tab="quran"
-            class="flex flex-col items-center justify-center gap-2 h-[130px] w-[130px] shrink-0 shadow-sm rounded-2xl border border-black/20 text-[#6c6c6c] bg-white aria-selected:shadow-md aria-selected:border-ungu aria-selected:bg-ungu aria-selected:text-white"
+            class="group flex flex-col items-center justify-center gap-1.5 sm:gap-2 h-[96px] sm:h-[130px] w-full shadow-sm rounded-xl sm:rounded-2xl border border-black/20 text-[#6c6c6c] bg-white hover:border-ungu hover:shadow-md cursor-pointer duration-200 aria-selected:shadow-md aria-selected:border-ungu aria-selected:bg-ungu aria-selected:text-white"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="4em"
               height="4em"
+              class="h-10 w-10 sm:h-16 sm:w-16"
               viewBox="0 0 24 24"
             >
               <path d="M0 0h24v24H0z" fill="none" />
@@ -179,18 +183,22 @@
               />
             </svg>
 
-            <span class="text-sm aria-selected:font-medium">Al-Quran</span>
+            <span
+              class="px-1 sm:px-2 text-center text-xs sm:text-sm leading-tight group-aria-selected:font-medium"
+              >Al-Quran</span
+            >
           </button>
 
           <button
             type="button"
             data-tab="hadis"
-            class="flex flex-col items-center justify-center gap-2 h-[130px] w-[130px] shrink-0 shadow-sm rounded-2xl border border-black/20 text-[#6c6c6c] bg-white aria-selected:shadow-md aria-selected:border-ungu aria-selected:bg-ungu aria-selected:text-white"
+            class="group flex flex-col items-center justify-center gap-1.5 sm:gap-2 h-[96px] sm:h-[130px] w-full shadow-sm rounded-xl sm:rounded-2xl border border-black/20 text-[#6c6c6c] bg-white hover:border-ungu hover:shadow-md cursor-pointer duration-200 aria-selected:shadow-md aria-selected:border-ungu aria-selected:bg-ungu aria-selected:text-white"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="4em"
               height="4em"
+              class="h-10 w-10 sm:h-16 sm:w-16"
               viewBox="0 0 24 24"
             >
               <path d="M0 0h24v24H0z" fill="none" />
@@ -213,18 +221,22 @@
               </g>
             </svg>
 
-            <span class="text-sm aria-selected:font-medium">Hadis</span>
+            <span
+              class="px-1 sm:px-2 text-center text-xs sm:text-sm leading-tight group-aria-selected:font-medium"
+              >Hadis</span
+            >
           </button>
 
           <button
             type="button"
             data-tab="doa"
-            class="flex flex-col items-center justify-center gap-2 h-[130px] w-[130px] shrink-0 shadow-sm rounded-2xl border border-black/20 text-[#6c6c6c] bg-white aria-selected:shadow-md aria-selected:border-ungu aria-selected:bg-ungu aria-selected:text-white"
+            class="group flex flex-col items-center justify-center gap-1.5 sm:gap-2 h-[96px] sm:h-[130px] w-full shadow-sm rounded-xl sm:rounded-2xl border border-black/20 text-[#6c6c6c] bg-white hover:border-ungu hover:shadow-md cursor-pointer duration-200 aria-selected:shadow-md aria-selected:border-ungu aria-selected:bg-ungu aria-selected:text-white"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="4em"
               height="4em"
+              class="h-10 w-10 sm:h-16 sm:w-16"
               viewBox="0 0 256 256"
             >
               <path d="M0 0h256v256H0z" fill="none" />
@@ -234,13 +246,16 @@
               />
             </svg>
 
-            <span class="text-sm aria-selected:font-medium">Doa Harian</span>
+            <span
+              class="px-1 sm:px-2 text-center text-xs sm:text-sm leading-tight group-aria-selected:font-medium"
+              >Doa Harian</span
+            >
           </button>
 
           <button
             type="button"
             data-tab="husna"
-            class="flex flex-col items-center justify-center gap-2 h-[130px] w-[130px] shrink-0 shadow-sm rounded-2xl border border-black/20 text-[#6c6c6c] bg-white aria-selected:shadow-md aria-selected:border-ungu aria-selected:bg-ungu aria-selected:text-white"
+            class="group flex flex-col items-center justify-center gap-1.5 sm:gap-2 h-[96px] sm:h-[130px] w-full shadow-sm rounded-xl sm:rounded-2xl border border-black/20 text-[#6c6c6c] bg-white hover:border-ungu hover:shadow-md cursor-pointer duration-200 aria-selected:shadow-md aria-selected:border-ungu aria-selected:bg-ungu aria-selected:text-white"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -250,20 +265,23 @@
               stroke-width="2.5"
               stroke-linejoin="round"
               fill-rule="evenodd"
-              class="w-16 h-16"
+              class="h-10 w-10 sm:h-16 sm:w-16"
             >
               <path
                 d="M49.6 95.2C49 94.7 38.7 84.3 38.4 83.8L38.2 83.4L38.2 82.2C38.1 80.6 38 80.3 37.3 80.1C36.9 80 36.6 80.2 35.8 81.0C35.2 81.6 35 81.8 34.5 82.0L33.9 82.3L28.6 82.3C25.7 82.3 22.2 82.3 20.8 82.3L18.2 82.2L18 82.0L17.7 81.8L17.7 74.0L17.7 66.2L17.9 65.7C18.1 65.2 18.2 65.1 19 64.2C20 63.2 20.2 63 20 62.6C19.9 62 19.5 61.9 17.8 61.8C16.4 61.8 16.4 61.8 15.5 61.1C14.6 60.3 4.8 50.5 4.7 50.2C4.7 49.8 4.7 49.8 10.4 44.1C16.9 37.6 16.1 38.2 18 38.2C19.4 38.1 19.6 38.1 19.9 37.7C20.2 37.3 20 36.8 19.2 36.0C18.6 35.4 18.2 34.8 17.9 34.2L17.7 33.7L17.7 31.3L17.7 28.9L17.9 28.5C18.1 28.2 18.3 28.1 18.6 28.1C19 28.2 19.1 28.4 19.1 30.8C19.2 33.8 19.2 34 20.5 35.4C22 37.1 22.9 37.8 23.5 38.0C24.2 38.2 25.3 38.4 25.7 38.3C25.9 38.3 28.5 38.3 31.5 38.2L37.1 38.2L37.4 38.0C37.8 37.8 38 37.6 38.1 37.2C38.1 37 38.2 34.8 38.1 30.5C38.1 22.9 38.2 23.6 37.2 22.4C36.9 22.1 36.5 21.6 36.3 21.3C34.8 19.6 33.6 19 31.3 19.1C30.6 19.1 27.8 19.1 25.1 19.2L20.1 19.2L19.8 19.4C19.3 19.7 19.2 19.9 19.2 22.0C19.2 23 19.1 23.8 19.1 23.9C19.1 23.9 19 24.1 19 24.2C18.9 24.6 18.4 24.7 18 24.4L17.8 24.2L17.8 21.4C17.7 18.4 17.7 18.3 18.1 18.0L18.3 17.8L25.5 17.7C31.2 17.7 32.9 17.7 33.3 17.8C34.5 18 35.3 18.4 36.2 19.4C36.7 19.9 37 20 37.4 19.9C38 19.8 38.2 19.3 38.2 17.9C38.2 16.3 38.1 16.5 40.6 13.9C44.3 10.1 49.4 5 49.8 4.8C50 4.6 50 4.6 50.3 4.8C50.8 5.1 61.4 15.8 61.6 16.2C61.8 16.7 61.8 17.1 61.8 17.9C61.8 19.2 62 19.8 62.5 19.9C63 20.1 63.3 20 64.4 19.0C64.9 18.4 65.3 18.1 65.5 18.0L65.9 17.8L73.9 17.8L81.8 17.8L82 17.9C82.1 18 82.2 18.1 82.2 18.2C82.2 18.2 82.3 21.8 82.3 26.1L82.3 34.0L82 34.5C81.8 34.9 81.6 35.1 81 35.8C80.1 36.7 80 36.9 80.1 37.3C80.3 38 80.5 38.1 82.1 38.2C84 38.2 83.2 37.6 89.8 44.2L95.3 49.7L95.3 50.0L95.3 50.3L89.7 55.8C83.4 62.2 83.9 61.7 82.6 61.9C82.2 61.9 81.7 61.9 81.5 61.9C80.1 61.7 79.6 62.9 80.7 63.9C81.3 64.4 81.7 64.9 82 65.6L82.3 66.2L82.3 68.8C82.3 70.4 82.2 71.5 82.2 71.6C81.9 72.3 81.2 72.4 81 71.8C80.9 71.7 80.9 71 80.9 69.3C80.8 66.5 80.8 66.1 79.9 65.2C79.8 65 79.5 64.7 79.4 64.5C77.5 62.2 76.1 61.5 73.7 61.8C73.1 61.8 71 61.8 67.9 61.8C62.5 61.8 62.6 61.8 62.2 62.3C61.8 62.7 61.8 62.6 61.8 69.4C61.8 77.1 61.7 76.4 63.1 78.0C65.5 80.7 66.2 81.1 69.4 81.0C70.3 80.9 72.9 80.9 75.3 80.9C77.7 80.9 79.8 80.9 79.9 80.8C80.7 80.6 80.8 80.2 80.8 78.8C80.8 77.3 80.9 76.5 81.1 76.1C81.4 75.7 81.6 75.6 81.8 75.7C82.2 76 82.2 76 82.2 78.9C82.3 81.9 82.3 81.8 81.8 82.1L81.6 82.3L73.8 82.3L65.9 82.3L65.6 82.1C65.4 82 64.9 81.6 64.3 81.0C63.2 80 63 79.9 62.6 80.0C62 80.2 61.9 80.4 61.8 82.1C61.8 83.2 61.8 83.4 61.7 83.7C61.5 84.2 50.3 95.3 50.1 95.3C50 95.3 49.8 95.3 49.6 95.2ZM50.5 93.0C50.6 93 52.3 91.4 54.3 89.4C56.3 87.4 58.2 85.6 58.5 85.3C59.5 84.5 60.2 83.4 60.4 82.6C60.7 81.8 60.6 78.6 60.3 77.7C60 76.8 60 76.7 55.3 72.0C52.9 69.6 50.8 67.5 50.7 67.5C50.4 67.3 49.8 67.3 49.5 67.4C49.4 67.5 47.8 69 45.9 70.8C44.1 72.6 42.4 74.3 42.1 74.6C40.4 76 39.8 76.9 39.5 78.1C39.4 78.6 39.4 81.5 39.5 82.4C39.7 83.4 39.5 83.2 44.5 88.2C47 90.7 49.2 92.8 49.3 92.9C49.8 93.2 50.1 93.2 50.5 93.0ZM33.2 80.9C34 80.7 34.8 80.2 35.7 79.3C36.1 78.9 36.6 78.3 36.8 78.1C36.9 77.9 37.2 77.5 37.4 77.3C37.7 77 37.9 76.8 38 76.4L38.1 76.0L38.1 69.6C38.2 62.4 38.2 62.6 37.8 62.2C37.4 61.9 37.5 61.9 31.6 61.8C28.6 61.8 26 61.8 25.7 61.7C25.3 61.7 24.2 61.8 23.5 62.0C23 62.2 21.9 63 21.2 63.8C21.1 64 20.7 64.5 20.3 64.8C19.2 66.1 19.2 65.9 19.2 71.5C19.1 77.5 19.2 79.7 19.4 80.1C19.7 80.9 19.9 80.9 25.9 80.9C28.1 80.9 30.3 80.9 30.7 81.0C31.6 81 32.8 81 33.2 80.9ZM41.1 73.3C41.3 73.2 42.9 71.6 44.8 69.7C49.2 65.2 49.1 65.7 47 63.6C45.5 62.2 45.4 62.1 44.8 61.9C44.2 61.8 40.8 61.8 40.4 62.0C40 62.1 39.7 62.4 39.6 62.7C39.5 63 39.5 72.5 39.6 72.8C39.8 73.4 40.5 73.6 41.1 73.3ZM60 73.2C60.4 72.9 60.4 73.1 60.4 67.9C60.4 62.6 60.4 62.6 60.1 62.3C59.7 61.9 59.5 61.9 57.6 61.9C54.9 61.8 55 61.8 53.2 63.5C51.7 65 51.5 65.4 51.9 66.1C52.3 66.7 58.7 73.1 59.1 73.3C59.5 73.4 59.8 73.3 60 73.2ZM50.8 64.2C51 64 51.6 63.4 53 61.8C53.6 61.1 54.1 60.7 54.5 60.6C54.7 60.6 55.8 60.5 57.1 60.5C59.6 60.5 59.8 60.5 60.1 60.2C60.5 59.8 60.5 59.6 60.5 57.0L60.5 54.7L60.8 54.2C61 53.8 61.2 53.6 61.7 53.1C65 50 65 50.2 62.7 47.9C60.4 45.6 60.5 45.9 60.5 42.7C60.4 39.3 60.6 39.5 57.2 39.5C53.9 39.5 54.4 39.7 51.8 36.9C50.6 35.6 50.3 35.5 49.5 35.8C49.2 36 48 37 47.1 38.1C45.9 39.4 45.7 39.5 42.9 39.5C39.4 39.5 39.5 39.4 39.4 43.3C39.4 45.4 39.4 45.6 39.3 45.8C39.2 45.9 38.5 46.7 37.6 47.5C35.9 49.2 35.7 49.4 35.7 50.0C35.7 50.6 35.9 50.8 37.5 52.3C38.3 53.1 39 53.9 39.1 54.0C39.4 54.4 39.6 55.1 39.5 55.9C39.5 56.1 39.5 57 39.5 57.8C39.5 60.5 39.5 60.5 43 60.5C44.2 60.5 45.3 60.5 45.4 60.6C45.8 60.7 46.2 61 47.7 62.6C48.9 63.8 49.4 64.2 49.6 64.3C49.9 64.4 50.5 64.4 50.8 64.2ZM81 60.6C83.4 60.4 82.9 60.8 88.1 55.5C90.1 53.6 92 51.8 92.3 51.5C93.1 50.8 93.3 50.4 93.1 49.8C93 49.4 92.9 49.3 89.9 46.3C88.2 44.6 86.5 42.9 86.2 42.5C83.8 39.7 83.2 39.4 80.7 39.4C78.6 39.5 77.7 39.5 77.3 39.7C76.8 39.9 67.7 48.9 67.5 49.4C67.3 49.8 67.3 50.2 67.5 50.6C67.6 50.8 69.1 52.3 70.9 54.1C72.6 55.9 74.4 57.7 74.9 58.2C76.3 59.9 77.2 60.5 78.7 60.6C79.5 60.7 79.5 60.7 81 60.6ZM21.6 60.4C23.5 59.8 24.7 58.9 27.1 56.2C27.4 55.7 28.3 54.9 28.9 54.3C32 51.3 32.5 50.8 32.6 50.6C32.8 50.3 32.8 49.7 32.6 49.4C32.6 49.3 30.5 47.2 28 44.7L23.5 40.2L22.9 39.9C21.9 39.4 21 39.3 18.7 39.5C16.6 39.6 17.1 39.3 11.7 44.6C9 47.3 7.1 49.2 7.1 49.4C6.9 49.7 6.9 50.3 7.1 50.6C7.2 50.9 16 59.8 16.3 59.9C17.7 60.6 20.2 60.8 21.6 60.4ZM37.3 60.4C38 60.2 38.1 59.8 38.1 57.7C38.2 55.1 38.1 54.9 36.9 53.6C35.2 51.7 34.7 51.4 34 51.8C33.6 52 27 58.6 26.8 59.0C26.5 59.6 26.6 60.1 27 60.3C27.2 60.4 27.6 60.4 31.8 60.5C36.8 60.5 36.9 60.5 37.3 60.4ZM72.8 60.3C73.4 60.2 73.7 59.5 73.3 58.9C73.2 58.6 66.5 51.9 66.2 51.8C65.4 51.4 65.3 51.4 63.7 53.0C61.7 55 61.8 54.8 61.8 57.4C61.8 59.9 61.9 60.2 62.8 60.4C63.2 60.5 72.4 60.4 72.8 60.3ZM66 48.3C66.3 48.2 66.5 48.1 69.7 44.8C71.6 42.9 73.2 41.3 73.3 41.2C73.6 40.5 73.4 39.8 72.8 39.7C72.4 39.6 63 39.6 62.7 39.7C62 39.9 61.9 40.1 61.9 42.4C61.8 45.2 61.7 45 63.6 46.9C64.8 48.1 65 48.2 65.3 48.3C65.5 48.4 65.6 48.4 65.6 48.4C65.6 48.4 65.8 48.4 66 48.3ZM35.1 48.2C35.4 48 37.7 45.7 37.8 45.4C38.1 44.8 38.2 44.4 38.2 42.7C38.2 40.6 38.1 40.1 37.5 39.8L37.3 39.6L32.3 39.6C27.7 39.6 27.3 39.6 27.1 39.7C26.7 40 26.6 40.6 26.9 41.1C27.1 41.4 33.1 47.6 33.6 48.0C34.1 48.4 34.7 48.4 35.1 48.2ZM76 38.1C77.1 37.8 78.1 37.1 79.3 35.6C79.6 35.3 79.9 34.9 80 34.7C80.3 34.5 80.6 33.7 80.8 33.3C80.8 33.1 80.8 31.1 80.8 26.7C80.8 19.8 80.8 19.9 80.4 19.6C80.1 19.2 80.2 19.2 75.1 19.2C72.4 19.1 69.6 19.1 68.8 19.1C66.3 19 65.9 19.2 64.2 20.9C62.8 22.3 62.3 22.8 62.1 23.4L61.9 23.8L61.9 30.4C61.8 37.5 61.8 37.3 62.2 37.7C62.6 38.2 62.5 38.2 67.7 38.2C70.2 38.2 72.6 38.2 73 38.2C74.5 38.3 75.3 38.3 76 38.1ZM44.8 38.0C45.1 38 45.4 37.8 45.5 37.7C46 37.4 48.2 35.2 48.3 35.0C48.4 34.7 48.4 34.1 48.3 33.8C48.1 33.5 41.4 26.8 41 26.6C40.5 26.3 39.9 26.5 39.7 26.9C39.5 27.2 39.4 36.6 39.6 37.2C39.7 37.7 39.9 37.9 40.5 38.1C41 38.2 44.3 38.2 44.8 38.0ZM59.6 38.0C60 37.9 60.2 37.6 60.3 37.3C60.4 37 60.4 27.4 60.3 27.1C60.2 26.5 59.5 26.3 58.8 26.7C58.5 26.9 51.8 33.5 51.7 33.8C51.3 34.5 51.5 34.9 52.2 35.6C53.9 37.3 54.7 37.9 55.3 38.1C55.7 38.2 59.3 38.2 59.6 38.0ZM50.6 32.6C50.8 32.5 51.8 31.5 54.1 29.2C55.9 27.4 57.9 25.4 58.6 24.7C60.5 22.9 60.6 22.7 60.6 20.3C60.5 18.1 60.5 17.3 60.2 16.8C59.9 16.2 50.8 7.1 50.4 7.0C49.5 6.8 49.7 6.6 45.6 10.7C43.6 12.7 41.7 14.6 41.4 14.8C39.9 16.2 39.4 17.3 39.4 19.1C39.4 21.3 39.6 22.4 40 23.1C40.3 23.5 46.8 30.1 48.4 31.7C49.7 32.8 49.9 32.9 50.6 32.6Z"
               />
             </svg>
 
-            <span class="text-sm aria-selected:font-medium">Asmaul Husna</span>
+            <span
+              class="px-1 sm:px-2 text-center text-xs sm:text-sm leading-tight group-aria-selected:font-medium"
+              >Asmaul Husna</span
+            >
           </button>
 
           <button
             type="button"
             data-tab="kalender"
-            class="flex flex-col items-center justify-center gap-2 h-[130px] w-[130px] shrink-0 shadow-sm rounded-2xl border border-black/20 text-[#6c6c6c] bg-white aria-selected:shadow-md aria-selected:border-ungu aria-selected:bg-ungu aria-selected:text-white"
+            class="group flex flex-col items-center justify-center gap-1.5 sm:gap-2 h-[96px] sm:h-[130px] w-full shadow-sm rounded-xl sm:rounded-2xl border border-black/20 text-[#6c6c6c] bg-white hover:border-ungu hover:shadow-md cursor-pointer duration-200 aria-selected:shadow-md aria-selected:border-ungu aria-selected:bg-ungu aria-selected:text-white"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -273,7 +291,7 @@
               stroke-width="2.5"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="w-16 h-16"
+              class="h-10 w-10 sm:h-16 sm:w-16"
             >
               <path
                 d="M13.48 10.8H8.08A5.76 5.76 0 0 0 2.32 16.56V51.92A5.76 5.76 0 0 0 8.08 57.68H55.92A5.76 5.76 0 0 0 61.68 51.92V16.56A5.76 5.76 0 0 0 55.92 10.8H50.52"
@@ -293,22 +311,22 @@
               />
             </svg>
 
-            <span class="text-sm aria-selected:font-medium"
+            <span
+              class="px-1 sm:px-2 text-center text-xs sm:text-sm leading-tight group-aria-selected:font-medium"
               >Kalender Sholat</span
             >
           </button>
           <button
             type="button"
             data-tab="tahlil"
-            class="flex flex-col items-center justify-center gap-2 h-[130px] w-[130px] shrink-0 shadow-sm rounded-2xl border border-black/20 text-[#6c6c6c] bg-white aria-selected:shadow-md aria-selected:border-ungu aria-selected:bg-ungu aria-selected:text-white"
+            class="group flex flex-col items-center justify-center gap-1.5 sm:gap-2 h-[96px] sm:h-[130px] w-full shadow-sm rounded-xl sm:rounded-2xl border border-black/20 text-[#6c6c6c] bg-white hover:border-ungu hover:shadow-md cursor-pointer duration-200 aria-selected:shadow-md aria-selected:border-ungu aria-selected:bg-ungu aria-selected:text-white"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="-1 -1 42 63"
-              width="60"
-              height="60"
+              class="h-10 w-10 sm:h-[60px] sm:w-[60px]"
               fill="none"
-              stroke="#6c6c6c"
+              stroke="currentColor"
               stroke-width="2.5"
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -326,21 +344,27 @@
               />
             </svg>
 
-            <span class="text-sm text-[#6c6c6c]">Tahlil</span>
+            <span
+              class="px-1 sm:px-2 text-center text-xs sm:text-sm leading-tight group-aria-selected:font-medium"
+              >Tahlil</span
+            >
           </button>
         </div>
       </section>
       <!-- END BUTTON MENU -->
 
       <!-- AL-QURAN -->
-      <div data-panel="quran">
+      <div
+        data-panel="quran"
+        class="px-4 sm:px-16 lg:px-12 xl:px-16 pb-6 lg:pb-12"
+      >
         <section
           id="view-list"
           class="mx-auto flex flex-col justify-center items-center max-w-4xl"
         >
           <!-- KONTEN SECTION -->
           <div
-            class="relative z-10 max-w-5xl w-full flex flex-col bg-white p-8 rounded-2xl"
+            class="relative z-10 max-w-5xl w-full flex flex-col bg-white p-6 lg:p-8 shadow-md rounded-2xl"
           >
             <div>
               <h2 class="text-2xl font-semibold text-ungu">Al-Quran</h2>
@@ -350,19 +374,60 @@
 
               <div class="mt-4 flex items-center gap-4">
                 <!-- input search -->
-                <div class="relative">
+                <div class="relative flex flex-col gap-2 z-50">
                   <input
+                    id="surah-search"
                     type="search"
-                    class="border border-ungu focus:outline-none focus:ring focus:ring-ungu-muda/60 px-4 py-2 rounded-full pl-10 text-sm"
+                    class="border border-ungu focus:outline-none focus:ring focus:ring-ungu-muda/60 px-4 w-full max-w-[300px] py-2 rounded-full pl-10 text-sm"
                     placeholder="Cari"
                   />
+
                   <i
                     class="bi bi-search absolute left-4 text-base top-2 text-ungu"
                   ></i>
+
+                  <!-- Dropdown hasil pencarian -->
+                  <div
+                    id="surah-search-dropdown"
+                    class="absolute left-0 right-0 top-full z-[999] mt-2 hidden max-h-80 overflow-y-auto rounded-2xl border border-black/10 bg-white p-2 shadow-lg scrollbar-hide"
+                  ></div>
+
+                  <!-- Template satu item surah -->
+                  <template id="surah-search-item">
+                    <a
+                      href="#"
+                      data-href
+                      class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-ungu transition hover:bg-black/5 focus-visible:bg-black/5 focus-visible:outline-none"
+                    >
+                      <span
+                        data-f="nomor"
+                        class="w-7 shrink-0 text-xs text-ungu/60"
+                      ></span>
+
+                      <span class="flex min-w-0 flex-1 flex-col">
+                        <span data-f="latin" class="truncate text-sm"></span>
+                        <span
+                          data-f="meta"
+                          class="truncate text-xs text-ungu/60"
+                        ></span>
+                      </span>
+
+                      <span
+                        data-f="arab"
+                        class="font-['Noto_Naskh_Arabic'] text-xl"
+                        dir="rtl"
+                      ></span>
+                    </a>
+                  </template>
                 </div>
                 <!-- button share -->
                 <button
-                  class="px-4 py-2 rounded-full bg-ungu text-white text-sm flex items-center gap-2"
+                  id="share-btn"
+                  type="button"
+                  data-url=""
+                  data-share
+                  data-embed-url=""
+                  class="px-4 py-2 rounded-full bg-ungu text-white text-sm flex items-center gap-2 transition-opacity hover:opacity-90 disabled:opacity-40 cursor-pointer"
                 >
                   <i class="bi bi-share"></i>
                   <span class="leading-none">Bagikan</span>
@@ -425,29 +490,44 @@
         >
           <!-- KONTEN SECTION -->
           <div
-            class="relative z-10 w-full flex flex-col bg-white shadow-md p-8 rounded-2xl"
+            class="relative z-10 w-full flex flex-col bg-white shadow-md p-6 lg:p-8 rounded-2xl"
           >
-            <div class="flex w-full items-center mb-4">
-              <div class="">
-                <nav class="flex w-[100px] justify-start gap-3 text-sm">
-                  <a id="nav-prev" class="hover:underline duration-200"></a>
-                </nav>
-              </div>
-              <div class="flex items-center mx-auto justify-center gap-2">
+            <div
+              class="mb-4 flex w-full flex-wrap items-center justify-between gap-3"
+            >
+              <nav
+                class="order-2 flex min-w-0 flex-1 justify-start text-sm md:order-1"
+              >
+                <a
+                  id="nav-prev"
+                  class="min-w-0 truncate hover:underline duration-200"
+                ></a>
+              </nav>
+
+              <div
+                class="relative order-1 flex w-full flex-wrap items-center justify-center gap-2 md:order-2 md:w-auto md:flex-none"
+              >
                 <a
                   href="#"
-                  class="border border-ungu/30 px-4 py-2 hover:border-ungu rounded-full text-sm duration-200"
-                  >Daftar surat</a
+                  aria-label="Daftar surat"
+                  title="Daftar surat"
+                  class="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-ungu/30 text-sm duration-200 hover:border-ungu sm:h-auto sm:w-auto sm:px-4 sm:py-2"
                 >
+                  <i
+                    class="bi bi-grid-1x2 text-base leading-none sm:hidden"
+                    aria-hidden="true"
+                  ></i>
+                  <span class="hidden sm:inline">Daftar surat</span>
+                </a>
 
                 <!-- pilih surat -->
-                <div class="relative" data-dd>
+                <div class="sm:relative" data-dd>
                   <button
                     id="pick-surat-btn"
                     type="button"
                     aria-haspopup="listbox"
                     aria-expanded="false"
-                    class="flex cursor-pointer items-center gap-1 rounded-full border bg-ungu px-4 py-2 text-sm text-white hover:bg-gold duration-200"
+                    class="flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border bg-ungu px-3 py-2 text-sm text-white hover:bg-gold duration-200 sm:px-4"
                   >
                     <span id="pick-surat-label">Al-Fatihah</span>
                     <svg
@@ -467,7 +547,7 @@
 
                   <div
                     id="pick-surat-panel"
-                    class="absolute left-0 top-full z-30 mt-2 hidden w-72 rounded-2xl border border-black/10 bg-white p-2 shadow-lg"
+                    class="absolute top-full z-30 mt-2 hidden rounded-2xl border border-black/10 bg-white p-2 shadow-lg inset-x-auto left-0 w-72"
                   >
                     <input
                       id="pick-surat-search"
@@ -485,13 +565,13 @@
                 </div>
 
                 <!-- pilih rentang ayat -->
-                <div class="relative" data-dd>
+                <div class="sm:relative" data-dd>
                   <button
                     id="pick-ayat-btn"
                     type="button"
                     aria-haspopup="listbox"
                     aria-expanded="false"
-                    class="flex cursor-pointer items-center gap-1 rounded-full border border-ungu/30 px-4 py-2 text-sm text-ungu disabled:cursor-default hover:border-ungu duration-200"
+                    class="flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-ungu/30 px-3 py-2 text-sm text-ungu disabled:cursor-default hover:border-ungu duration-200 sm:px-4"
                   >
                     <span id="pick-ayat-label">Ayat 1-7</span>
                     <svg
@@ -512,7 +592,7 @@
 
                   <div
                     id="pick-ayat-panel"
-                    class="absolute right-0 top-full z-30 mt-2 hidden w-56 rounded-2xl border border-black/10 bg-white p-2 shadow-lg"
+                    class="absolute top-full z-30 mt-2 hidden rounded-2xl border border-black/10 bg-white p-2 shadow-lg inset-x-auto right-0 w-56"
                   >
                     <ul
                       id="pick-ayat-list"
@@ -522,11 +602,12 @@
                 </div>
               </div>
 
-              <div class="">
-                <nav class="flex w-[100px] justify-end gap-3 text-sm">
-                  <a id="nav-next" class="hover:underline duration-200"></a>
-                </nav>
-              </div>
+              <nav class="order-3 flex min-w-0 flex-1 justify-end text-sm">
+                <a
+                  id="nav-next"
+                  class="min-w-0 truncate hover:underline duration-200"
+                ></a>
+              </nav>
             </div>
 
             <template id="pick-surat-item">
@@ -709,190 +790,199 @@
       <!-- END AL-QURAN -->
 
       <!-- HADIS -->
-      <div
-        data-panel="hadis"
-        class="hidden bg-white max-w-4xl mx-auto p-8 rounded-2xl shadow-md"
-      >
-        <div>
-          <h2 class="text-2xl font-semibold text-ungu">Hadis</h2>
-          <span class="text-sm text-ungu">Lorem ipsum dolor sit amet.</span>
+      <div data-panel="hadis" class="hidden pb-6 lg:pb-12 px-4 sm:px-16">
+        <div
+          class="lg:mx-auto lg:max-w-4xl w-full rounded-2xl bg-white p-6 lg:p-8 shadow-md"
+        >
+          <div>
+            <h2 class="text-2xl font-semibold text-ungu">Hadis</h2>
+            <span class="text-sm text-ungu">Lorem ipsum dolor sit amet.</span>
 
-          <div class="mt-4 flex items-center gap-4">
-            <!-- input search -->
-            <div class="relative w-full max-w-[300px]">
-              <input
-                id="hadis-search"
-                type="search"
-                class="border border-ungu focus:outline-none focus:ring focus:ring-ungu-muda/60 px-4 w-full max-w-[300px] py-2 rounded-full pl-10 text-sm"
-                placeholder="Cari"
-              />
-              <i
-                class="bi bi-search absolute left-4 text-base top-2 text-ungu"
-              ></i>
-            </div>
-            <!-- button share -->
-            <button
-              class="px-4 py-2 rounded-full bg-ungu text-white text-sm flex items-center gap-2"
-            >
-              <i class="bi bi-share"></i>
-              <span class="leading-none">Bagikan</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between gap-4">
-          <div class="flex mt-2 gap-2 text-sm overflow-x-auto py-3">
-            <a
-              href="#hadis/arbain"
-              data-jenis="arbain"
-              class="rounded-full border border-black/20 px-4 py-2 hover:border-ungu duration-200 aria-selected:bg-ungu aria-selected:text-white"
-              >Arbain</a
-            >
-            <a
-              href="#hadis/bm"
-              data-jenis="bm"
-              class="rounded-full border border-black/20 px-4 py-2 hover:border-ungu duration-200 aria-selected:bg-ungu aria-selected:text-white"
-              >Bulughul Maram</a
-            >
-            <a
-              href="#hadis/perawi/bukhari"
-              data-jenis="perawi"
-              class="rounded-full border border-black/20 px-4 py-2 hover:border-ungu duration-200 aria-selected:bg-ungu aria-selected:text-white"
-              >9 Perawi</a
-            >
-          </div>
-          <div
-            id="hadis-perawi"
-            class="relative hidden mb-3 sm:max-w-[200px] w-full"
-          >
-            <button
-              id="perawi-tombol"
-              type="button"
-              aria-expanded="false"
-              aria-controls="perawi-menu"
-              class="flex items-center gap-2 w-fit justify-between rounded-full ml-auto border border-black/20 bg-white px-4 py-2 text-sm hover:border-ungu duration-200 cursor-pointer text-ungu"
-            >
-              <span id="perawi-label">Bukhari</span>
-              <svg
-                class="h-5 w-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-            <ul
-              id="perawi-menu"
-              class="hidden scrollbar-hide absolute z-20 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border border-black/10 bg-white p-2 shadow-xl"
-            ></ul>
-          </div>
-        </div>
-        <section id="hadis-view-list" class="flex flex-col items-center">
-          <p id="hadis-status" class="py-3 text-sm"></p>
-          <div id="hadis-list" class="grid gap-3 sm:grid-cols-2 w-full"></div>
-
-          <div id="hadis-nav-nomor" class="hidden mt-8 mx-auto">
-            <!-- card pagination (class yang dulu ada di #hadis-nav-nomor) -->
-            <div
-              class="flex flex-wrap items-center justify-between gap-4 rounded-2xl px-6"
-            >
-              <nav
-                aria-label="Halaman hadis"
-                class="flex flex-wrap items-center gap-1"
-              >
-                <button
-                  id="hadis-prev"
-                  type="button"
-                  aria-label="Halaman sebelumnya"
-                  class="h-9 min-w-9 rounded-md text-xl text-neutral-700 hover:bg-black/5 disabled:opacity-40"
-                >
-                  ‹
-                </button>
-                <div
-                  id="hadis-pages"
-                  class="flex flex-wrap items-center gap-1"
-                ></div>
-                <button
-                  id="hadis-next"
-                  type="button"
-                  aria-label="Halaman berikutnya"
-                  class="h-9 min-w-9 rounded-md text-xl text-neutral-700 hover:bg-black/5 disabled:opacity-40"
-                >
-                  ›
-                </button>
-              </nav>
-              <form id="hadis-goto" class="flex items-center gap-3">
-                <label
-                  for="hadis-goto-input"
-                  class="text-sm font-medium text-ungu"
-                  >Ke Halaman</label
-                >
+            <div class="mt-4 flex items-center gap-4">
+              <!-- input search -->
+              <div class="relative w-full max-w-[300px]">
                 <input
-                  id="hadis-goto-input"
-                  type="number"
-                  min="1"
-                  inputmode="numeric"
-                  class="h-9 w-16 rounded-lg text-sm border border-ungu text-center outline-none focus:ring-2 focus:ring-ungu-muda/30"
+                  id="hadis-search"
+                  type="search"
+                  class="border border-ungu focus:outline-none focus:ring focus:ring-ungu-muda/60 px-4 w-full max-w-[300px] py-2 rounded-full pl-10 text-sm"
+                  placeholder="Cari"
                 />
-                <button
-                  type="submit"
-                  class="h-9 rounded-lg bg-ungu px-5 text-sm text-white hover:bg-ungu"
-                >
-                  Buka
-                </button>
-              </form>
+                <i
+                  class="bi bi-search absolute left-4 text-base top-2 text-ungu"
+                ></i>
+              </div>
+              <!-- button share -->
+              <button
+                id="share-btn"
+                type="button"
+                data-url=""
+                data-share
+                data-embed-url=""
+                class="px-4 py-2 rounded-full bg-ungu text-white text-sm flex items-center gap-2 transition-opacity hover:opacity-90 disabled:opacity-40 cursor-pointer"
+              >
+                <i class="bi bi-share"></i>
+                <span class="leading-none">Bagikan</span>
+              </button>
             </div>
-
-            <p
-              id="hadis-hal"
-              class="mt-3 text-center text-sm text-neutral-600"
-            ></p>
           </div>
-        </section>
 
-        <section id="hadis-view-detail" class="hidden mt-6">
-          <a id="hadis-kembali" href="#hadis/arbain" class="text-sm text-ungu"
-            >← Kembali</a
+          <div
+            class="flex flex-col mt-4 sm:flex-row items-start sm:items-center justify-between gap-x-4"
           >
-          <h2 id="hadis-judul" class="mt-3 text-xl font-bold text-ungu"></h2>
-          <p
-            id="hadis-arab"
-            dir="rtl"
-            lang="ar"
-            class="mt-4 font-['Noto_Naskh_Arabic'] text-ungu text-right text-3xl leading-loose"
-          ></p>
-          <p id="hadis-arti" class="mt-4 text-sm text-[#6c6c6c]"></p>
-        </section>
+            <div class="flex gap-2 text-sm overflow-x-auto">
+              <a
+                href="#hadis/arbain"
+                data-jenis="arbain"
+                class="rounded-full border border-black/20 px-4 py-2 hover:border-ungu duration-200 aria-selected:bg-ungu aria-selected:text-white"
+                >Arbain</a
+              >
+              <a
+                href="#hadis/bm"
+                data-jenis="bm"
+                class="rounded-full border border-black/20 px-4 py-2 hover:border-ungu duration-200 aria-selected:bg-ungu aria-selected:text-white"
+                >Bulughul Maram</a
+              >
+              <a
+                href="#hadis/perawi/bukhari"
+                data-jenis="perawi"
+                class="rounded-full border border-black/20 px-4 py-2 hover:border-ungu duration-200 aria-selected:bg-ungu aria-selected:text-white"
+                >9 Perawi</a
+              >
+            </div>
+            <div id="hadis-perawi" class="relative hidden">
+              <button
+                id="perawi-tombol"
+                type="button"
+                aria-expanded="false"
+                aria-controls="perawi-menu"
+                class="flex items-center gap-2 w-fit justify-between rounded-full ml-auto border border-black/20 bg-white px-4 py-2 text-sm hover:border-ungu duration-200 cursor-pointer text-ungu"
+              >
+                <span id="perawi-label">Bukhari</span>
+                <svg
+                  class="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <ul
+                id="perawi-menu"
+                class="hidden scrollbar-hide absolute z-20 space-y-1 mt-2 w-44 max-h-72 sm:right-0 overflow-y-auto rounded-2xl border border-black/10 bg-white p-2 shadow-xl"
+              ></ul>
+            </div>
+          </div>
 
-        <template id="hadis-item">
-          <a
-            class="relative flex gap-3 rounded-xl border border-black/20 p-4 hover:bg-ungu hover:border-ungu group duration-200"
-          >
-            <div
-              class="surah-pattern pointer-events-none absolute inset-0 z-0"
-              aria-hidden="true"
-            ></div>
-            <span
-              data-f="nomor"
-              class="text-sm text-ungu font-medium group-hover:text-white duration-200"
-            ></span>
-            <span
-              data-f="judul"
-              class="text-ungu text-sm group-hover:text-white duration-200"
-            ></span>
-          </a>
-        </template>
+          <section id="hadis-view-list" class="flex flex-col items-center">
+             <p id="hadis-status" class="py-3 self-start text-sm text-ungu"></p>
+            <div id="hadis-list" class="grid gap-3 sm:grid-cols-2 w-full"></div>
+
+            <div id="hadis-nav-nomor" class="hidden mt-8 mx-auto">
+              <!-- card pagination (class yang dulu ada di #hadis-nav-nomor) -->
+              <div
+                class="flex flex-col lg:flex-row items-center justify-between gap-4 rounded-2xl"
+              >
+                <nav aria-label="Halaman hadis" class="flex items-center gap-1">
+                  <button
+                    id="hadis-prev"
+                    type="button"
+                    aria-label="Halaman sebelumnya"
+                    class="h-9 min-w-9 rounded-md text-xl text-neutral-700 hover:bg-black/5 disabled:opacity-40"
+                  >
+                    ‹
+                  </button>
+                  <div
+                    id="hadis-pages"
+                    class="flex flex-wrap items-center gap-1"
+                  ></div>
+                  <button
+                    id="hadis-next"
+                    type="button"
+                    aria-label="Halaman berikutnya"
+                    class="h-9 min-w-9 rounded-md text-xl text-neutral-700 hover:bg-black/5 disabled:opacity-40"
+                  >
+                    ›
+                  </button>
+                </nav>
+                <form id="hadis-goto" class="flex items-center gap-3">
+                  <label
+                    for="hadis-goto-input"
+                    class="text-sm font-medium text-ungu"
+                    >Ke Halaman</label
+                  >
+                  <input
+                    id="hadis-goto-input"
+                    type="number"
+                    min="1"
+                    inputmode="numeric"
+                    class="h-9 w-16 rounded-lg text-sm border border-ungu text-center outline-none focus:ring-2 focus:ring-ungu-muda/30"
+                  />
+                  <button
+                    type="submit"
+                    class="h-9 rounded-lg bg-ungu px-5 text-sm text-white hover:bg-ungu"
+                  >
+                    Buka
+                  </button>
+                </form>
+              </div>
+
+              <p
+                id="hadis-hal"
+                class="mt-3 text-center text-sm text-neutral-600"
+              ></p>
+            </div>
+          </section>
+
+          <section id="hadis-view-detail" class="hidden mt-6">
+            <a id="hadis-kembali" href="#hadis/arbain" class="text-sm text-ungu"
+              >← Kembali</a
+            >
+            <h2 id="hadis-judul" class="mt-3 text-xl font-bold text-ungu"></h2>
+            <p
+              id="hadis-arab"
+              dir="rtl"
+              lang="ar"
+              class="mt-4 font-['Noto_Naskh_Arabic'] text-ungu text-right text-3xl leading-loose"
+            ></p>
+            <p id="hadis-arti" class="mt-4 text-sm text-[#6c6c6c]"></p>
+          </section>
+
+          <template id="hadis-item">
+            <a
+              class="relative flex gap-3 rounded-xl border border-black/20 p-4 hover:bg-ungu hover:border-ungu group duration-200"
+            >
+              <div
+                class="surah-pattern pointer-events-none absolute inset-0 z-0"
+                aria-hidden="true"
+              ></div>
+              <span
+                data-f="nomor"
+                class="text-sm text-ungu font-medium group-hover:text-white duration-200"
+              ></span>
+              <span
+                data-f="judul"
+                class="text-ungu text-sm group-hover:text-white duration-200"
+              ></span>
+            </a>
+          </template>
+        </div>
       </div>
       <!-- END HADIS -->
 
       <!-- DOA HARIAN -->
-      <div data-panel="doa" class="hidden max-w-4xl mx-auto">
-        <section id="doa-view-list" class="bg-white p-8 rounded-2xl shadow-md">
+      <div
+        data-panel="doa"
+        class="hidden max-w-4xl mx-auto px-4 sm:px-16 lg:px-0 pb-6 lg:pb-12 w-full"
+      >
+        <section
+          id="doa-view-list"
+          class="bg-white p-6 lg:p-8 w-full rounded-2xl shadow-md"
+        >
           <div>
             <h2 class="text-2xl font-semibold text-ungu">Doa Harian</h2>
             <span class="text-sm text-ungu"> Lorem ipsum dolor sit.</span>
@@ -903,7 +993,7 @@
                 <input
                   id="doa-search"
                   type="search"
-                  class="border border-ungu focus:outline-none focus:ring focus:ring-ungu-muda/60 px-4 py-2 rounded-full pl-10 text-sm"
+                  class="border border-ungu focus:outline-none focus:ring focus:ring-ungu-muda/60 px-4 py-2 w-full max-w-[300px] rounded-full pl-10 text-sm"
                   placeholder="Cari doa"
                 />
                 <i
@@ -912,7 +1002,12 @@
               </div>
               <!-- button share -->
               <button
-                class="px-4 py-2 rounded-full bg-ungu text-white text-sm flex items-center gap-2"
+                id="share-btn"
+                type="button"
+                data-url=""
+                data-share
+                data-embed-url=""
+                class="px-4 py-2 rounded-full bg-ungu text-white text-sm flex items-center gap-2 transition-opacity hover:opacity-90 disabled:opacity-40 cursor-pointer"
               >
                 <i class="bi bi-share"></i>
                 <span class="leading-none">Bagikan</span>
@@ -926,7 +1021,7 @@
 
         <section
           id="doa-view-detail"
-          class="hidden bg-white p-8 rounded-2xl shadow-md"
+          class="hidden bg-white p-6 lg:p-8 rounded-2xl shadow-md"
         >
           <a href="#doa" class="text-sm text-ungu duration-200">← Kembali</a>
           <h2 id="doa-judul" class="mt-3 text-xl font-semibold text-ungu"></h2>
@@ -965,81 +1060,91 @@
       <!-- ASMAUL HUSNA -->
       <div
         data-panel="husna"
-        class="hidden max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-md"
+        class="hidden max-w-4xl mx-auto pb-6 lg:pb-12 px-4 sm:px-16 lg:px-0"
       >
-        <div>
-          <h2 class="text-2xl font-semibold text-ungu">Asmaul Husna</h2>
-          <span class="text-sm text-ungu"> Lorem ipsum dolor sit.</span>
+        <div class="bg-white p-6 lg:p-8 rounded-2xl shadow-md">
+          <div>
+            <h2 class="text-2xl font-semibold text-ungu">Asmaul Husna</h2>
+            <span class="text-sm text-ungu"> Lorem ipsum dolor sit.</span>
 
-          <div class="mt-4 flex items-center gap-4">
-            <!-- input search -->
-            <div class="relative">
-              <input
-                id="husna-search"
-                type="search"
-                class="border border-ungu focus:outline-none focus:ring focus:ring-ungu-muda/60 px-4 py-2 rounded-full pl-10 text-sm"
-                placeholder="Cari nama atau arti"
-              />
-              <i
-                class="bi bi-search absolute left-4 text-base top-2 text-ungu"
-              ></i>
+            <div class="mt-4 flex items-center gap-4">
+              <!-- input search -->
+              <div class="relative">
+                <input
+                  id="husna-search"
+                  type="search"
+                  class="border border-ungu focus:outline-none focus:ring focus:ring-ungu-muda/60 px-4 py-2 w-full max-w-[300px] rounded-full pl-10 text-sm"
+                  placeholder="Cari nama atau arti"
+                />
+                <i
+                  class="bi bi-search absolute left-4 text-base top-2 text-ungu"
+                ></i>
+              </div>
+              <!-- button share -->
+              <button
+                id="share-btn"
+                type="button"
+                data-url=""
+                data-share
+                data-embed-url=""
+                class="px-4 py-2 rounded-full bg-ungu text-white text-sm flex items-center gap-2 transition-opacity hover:opacity-90 disabled:opacity-40 cursor-pointer"
+              >
+                <i class="bi bi-share"></i>
+                <span class="leading-none">Bagikan</span>
+              </button>
             </div>
-            <!-- button share -->
-            <button
-              class="px-4 py-2 rounded-full bg-ungu text-white text-sm flex items-center gap-2"
-            >
-              <i class="bi bi-share"></i>
-              <span class="leading-none">Bagikan</span>
-            </button>
           </div>
-        </div>
-        <p id="husna-status" class="py-3 text-sm"></p>
-        <div
-          id="husna-list"
-          class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2"
-        ></div>
-
-        <template id="husna-item">
+             <p id="husna-status" class="py-3 self-start text-sm text-ungu"></p>
           <div
-            class="relative rounded-xl flex items-start gap-2 border border-black/20 hover:bg-ungu hover:border-ungu group duration-200 px-3 py-2 text-center shadow-xs"
-          >
-            <div
-              class="surah-pattern pointer-events-none absolute inset-0 z-0"
-              aria-hidden="true"
-            ></div>
-            <span
-              data-f="nomor"
-              class="text-sm p-2 text-ungu group-hover:text-white duration-200"
-            ></span>
+            id="husna-list"
+            class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2"
+          ></div>
 
-            <div class="flex gap-3 items-center justify-between w-full">
-              <div class="flex items-start flex-col">
+          <template id="husna-item">
+            <div
+              class="relative rounded-xl flex items-start gap-2 border border-black/20 hover:bg-ungu hover:border-ungu group duration-200 px-3 py-2 text-center shadow-xs"
+            >
+              <div
+                class="surah-pattern pointer-events-none absolute inset-0 z-0"
+                aria-hidden="true"
+              ></div>
+              <span
+                data-f="nomor"
+                class="text-sm p-2 text-ungu group-hover:text-white duration-200"
+              ></span>
+
+              <div class="flex gap-3 items-center justify-between w-full">
+                <div class="flex items-start flex-col">
+                  <p
+                    data-f="latin"
+                    class="text-sm text-left text-ungu group-hover:text-white duration-200"
+                  ></p>
+                  <p
+                    data-f="arti"
+                    class="text-xs text-left text-[#6c6c6c] group-hover:text-white duration-200"
+                  ></p>
+                </div>
                 <p
-                  data-f="latin"
-                  class="text-sm text-left text-ungu group-hover:text-white duration-200"
-                ></p>
-                <p
-                  data-f="arti"
-                  class="text-xs text-left text-[#6c6c6c] group-hover:text-white duration-200"
+                  data-f="arab"
+                  dir="rtl"
+                  lang="ar"
+                  class="py-2 text-right text-xl font-['Noto_Naskh_Arabic'] leading-loose text-ungu group-hover:text-white duration-200"
                 ></p>
               </div>
-              <p
-                data-f="arab"
-                dir="rtl"
-                lang="ar"
-                class="py-2 text-right text-xl font-['Noto_Naskh_Arabic'] leading-loose text-ungu group-hover:text-white duration-200"
-              ></p>
             </div>
-          </div>
-        </template>
+          </template>
+        </div>
       </div>
       <!-- END ASMAUL HUSNA -->
 
       <!-- KALENDER SOLAT -->
-      <div data-panel="kalender" class="hidden max-w-4xl mx-auto">
+      <div
+        data-panel="kalender"
+        class="hidden max-w-4xl mx-auto pb-6 lg:pb-12 px-4 sm:px-16 lg:px-0"
+      >
         <div
           id="kalender-sholat"
-          class="rounded-2xl border border-black/10 bg-white p-8 shadow-md"
+          class="rounded-2xl border border-black/10 bg-white p-6 lg:p-8 shadow-md"
         >
           <div class="mb-4">
             <h2 class="text-2xl font-semibold text-ungu">Kalender Sholat</h2>
@@ -1083,68 +1188,84 @@
           </div>
 
           <!-- Baris 2: pilih bulan + unduh PDF -->
-          <div class="mt-4 flex flex-wrap items-center gap-2">
-            <button
-              id="kal-prev"
-              type="button"
-              aria-label="Bulan sebelumnya"
-              class="h-10 w-10 cursor-pointer rounded-xl border border-black/20 transition-colors hover:border-ungu"
-            >
-              <i class="bi bi-chevron-left" aria-hidden="true"></i>
-            </button>
-            <div id="kal-bulan" data-label="Bulan" class="relative">
+          <div
+            class="mt-4 flex flex-col md:flex-row items-start md:items-center gap-3"
+          >
+            <div class="flex items-center gap-2">
               <button
+                id="kal-prev"
                 type="button"
-                data-trigger
-                class="group inline-flex h-10 items-center justify-between gap-2 rounded-xl border border-black/20 bg-white px-3 text-sm cursor-pointer font-medium text-ungu transition-colors hover:border-ungu focus:border-ungu focus:outline-none aria-expanded:border-ungu"
+                aria-label="Bulan sebelumnya"
+                class="h-9 w-9 cursor-pointer rounded-xl border border-black/20 transition-colors hover:border-ungu"
               >
-                <i class="bi bi-calendar"></i>
-                <span data-value></span>
-                <i
-                  class="bi bi-chevron-down text-xs transition-transform group-aria-expanded:rotate-180"
-                  aria-hidden="true"
-                ></i>
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
               </button>
-              <ul
-                data-list
-                class="absolute scrollbar-hide left-0 top-full z-30 mt-1 hidden max-h-64 min-w-full overflow-y-auto rounded-xl border border-black/10 bg-white p-1 shadow-lg"
-              ></ul>
-            </div>
-            <div id="kal-tahun" data-label="Tahun" class="relative">
+              <div id="kal-bulan" data-label="Bulan" class="relative">
+                <button
+                  type="button"
+                  data-trigger
+                  class="group inline-flex h-9 items-center justify-between gap-2 rounded-xl border border-black/20 bg-white px-3 text-sm cursor-pointer font-medium text-ungu transition-colors hover:border-ungu focus:border-ungu focus:outline-none aria-expanded:border-ungu"
+                >
+                  <i class="bi bi-calendar"></i>
+                  <span data-value></span>
+                  <i
+                    class="bi bi-chevron-down text-xs transition-transform group-aria-expanded:rotate-180"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+                <ul
+                  data-list
+                  class="absolute scrollbar-hide left-0 top-full z-30 mt-1 hidden max-h-64 min-w-full overflow-y-auto rounded-xl border border-black/10 bg-white p-1 shadow-lg"
+                ></ul>
+              </div>
+              <div id="kal-tahun" data-label="Tahun" class="relative">
+                <button
+                  type="button"
+                  data-trigger
+                  class="group inline-flex h-9 items-center justify-between gap-2 rounded-xl border border-black/20 bg-white px-3 text-sm text-ungu cursor-pointer font-medium transition-colors hover:border-ungu focus:border-ungu focus:outline-none aria-expanded:border-ungu"
+                >
+                  <span data-value></span>
+                  <i
+                    class="bi bi-chevron-down text-xs transition-transform group-aria-expanded:rotate-180"
+                    aria-hidden="true"
+                  ></i>
+                </button>
+                <ul
+                  data-list
+                  class="absolute scrollbar-hide left-0 top-full z-30 mt-1 hidden max-h-64 min-w-full overflow-y-auto rounded-xl border border-black/10 bg-white p-1 shadow-lg"
+                ></ul>
+              </div>
               <button
+                id="kal-next"
                 type="button"
-                data-trigger
-                class="group inline-flex h-10 items-center justify-between gap-2 rounded-xl border border-black/20 bg-white px-3 text-sm text-ungu cursor-pointer font-medium transition-colors hover:border-ungu focus:border-ungu focus:outline-none aria-expanded:border-ungu"
+                aria-label="Bulan berikutnya"
+                class="h-9 w-9 cursor-pointer rounded-xl border border-black/20 transition-colors hover:border-ungu"
               >
-                <span data-value></span>
-                <i
-                  class="bi bi-chevron-down text-xs transition-transform group-aria-expanded:rotate-180"
-                  aria-hidden="true"
-                ></i>
+                <i class="bi bi-chevron-right text-sm" aria-hidden="true"></i>
               </button>
-              <ul
-                data-list
-                class="absolute scrollbar-hide left-0 top-full z-30 mt-1 hidden max-h-64 min-w-full overflow-y-auto rounded-xl border border-black/10 bg-white p-1 shadow-lg"
-              ></ul>
             </div>
-            <button
-              id="kal-next"
-              type="button"
-              aria-label="Bulan berikutnya"
-              class="h-10 w-10 cursor-pointer rounded-xl border border-black/20 transition-colors hover:border-ungu"
-            >
-              <i class="bi bi-chevron-right" aria-hidden="true"></i>
-            </button>
-
-            <button
-              id="kal-pdf"
-              type="button"
-              disabled
-              class="ml-auto inline-flex h-10 items-center gap-2 rounded-xl bg-ungu px-4 text-sm cursor-pointer text-white transition-opacity hover:opacity-90 disabled:opacity-40"
-            >
-              <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-              <span data-label>Unduh PDF</span>
-            </button>
+            <div class="flex mt-1 sm:mt-0 lg:ml-auto items-center gap-3">
+              <button
+                id="kal-pdf"
+                type="button"
+                disabled
+                class="inline-flex py-2 items-center gap-2 rounded-full bg-ungu px-4 text-sm cursor-pointer text-white transition-opacity hover:opacity-90 disabled:opacity-40"
+              >
+                <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+                <span data-label>Unduh PDF</span>
+              </button>
+              <button
+                id="share-btn"
+                type="button"
+                data-url=""
+                data-share
+                data-embed-url=""
+                class="px-4 py-2 rounded-full bg-ungu text-white text-sm flex items-center gap-2 transition-opacity hover:opacity-90 disabled:opacity-40 cursor-pointer"
+              >
+                <i class="bi bi-share"></i>
+                <span class="leading-none">Bagikan</span>
+              </button>
+            </div>
           </div>
 
           <!-- Judul bulan -->
@@ -1156,9 +1277,7 @@
           <!-- Tabel -->
           <div class="mt-3 overflow-x-auto rounded-xl border border-black/10">
             <table class="w-full min-w-[720px] text-sm">
-              <thead
-                class="bg-black/5 text-xs uppercase tracking-wide text-[#6c6c6c]"
-              >
+              <thead class="bg-ungu text-xs uppercase tracking-wide text-white">
                 <tr>
                   <th scope="col" class="px-3 py-2 text-left font-semibold">
                     Tanggal
@@ -1202,16 +1321,19 @@
       <!-- END KALENDER SOLAT -->
 
       <!-- TAHLIL -->
-      <div data-panel="tahlil" class="hidden max-w-4xl mx-auto">
+      <div
+        data-panel="tahlil"
+        class="hidden max-w-4xl mx-auto px-4 sm:px-16 lg:px-0 pb-6 lg:pb-12"
+      >
         <div
           id="tahlil-list"
-          class="p-8 space-y-6 bg-white shadow-md rounded-2xl"
+          class="p-6 lg:p-8 space-y-6 bg-white shadow-md rounded-2xl"
         ></div>
 
         <template id="tahlil-item">
           <article class="border-b border-black/10 pb-6">
             <div class="mb-3 flex items-center justify-between">
-              <h3 data-f="judul" class="font-bold text-ungu"></h3>
+              <h3 data-f="judul" class="font-semibold text-ungu"></h3>
               <span data-f="ulang" class="text-sm text-[#6c6c6c]"></span>
             </div>
             <div data-f="isi" class="space-y-4"></div>
@@ -1340,6 +1462,7 @@
       type="module"
       src="assets/js/widget-doa/kalender-sholat.js"
     ></script>
+    <script type="module" src="assets/js/share-modal.js"></script>
     <script type="module" src="assets/js/widget-doa/tahlil.js"></script>
     <script type="module" src="assets/js/widget-doa/asmaul-husna.js"></script>
     <script type="module" src="assets/js/widget-doa/hadis.js"></script>

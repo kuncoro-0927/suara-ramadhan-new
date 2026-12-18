@@ -3,15 +3,24 @@
  * Modal "Bagikan": salin tautan dan kode embed (iframe). Vanilla JS.
  *
  * Otomatis : elemen apa pun dengan atribut [data-share] membuka modal.
- *            Opsional: data-url="..." dan data-embed-url="..." untuk menimpa
- *            nilai bawaan.
- * Manual   : ShareModal.open({ url, embedUrl });  ShareModal.close();
+ *            Opsional di tombol itu: data-url="..." dan data-embed-url="..."
+ *            untuk menimpa nilai bawaan.
+ * Manual   : ShareModal.open({ url, embedUrl, city, embedPath });
+ *            ShareModal.close();
  *
- * Nilai bawaan mengikuti kota yang sedang dipilih (CityStore):
- *   tautan = halaman ini + ?city=ID
- *   embed  = <origin>/jadwal-sholat?city=ID   (ubah EMBED_PATH kalau berbeda)
+ * Nilai bawaan:
+ *   tautan = alamat halaman saat tombol ditekan (termasuk #panel/#surat-5, dst.)
+ *            + ?city=ID dari kota yang sedang dipilih (CityStore)
+ *   embed  = <origin>/jadwal-imsakiyah?city=ID   (ubah EMBED_PATH kalau berbeda)
+ *
+ * Pengaturan lewat atribut, di tombol atau di elemen induk mana pun (cukup
+ * dipasang sekali di pembungkus halaman; yang paling dekat dengan tombol menang):
+ *   data-share-city="off"     tidak menyertakan ?city= (panel yang tidak
+ *                             bergantung pada kota, mis. Al-Quran, doa, hadis)
+ *   data-embed-path="self"    embed memakai halaman ini beserta #hash-nya
+ *   data-embed-path="/path"   embed memakai path tertentu
  */
-import { CityStore } from "../city-store.js";
+import { CityStore } from "./city-store.js";
 
 function main() {
   const EMBED_PATH = "/jadwal-imsakiyah";
@@ -23,18 +32,30 @@ function main() {
 
   /* ---------- Nilai bawaan ---------- */
 
-  function defaultUrl() {
+  function defaultUrl(withCity) {
     const url = new URL(window.location.href);
-    if (currentCityId) url.searchParams.set("city", currentCityId);
+    if (withCity && currentCityId) url.searchParams.set("city", currentCityId);
+    else url.searchParams.delete("city");
     return url.toString();
   }
 
-  function defaultEmbedUrl() {
-    const query = currentCityId
-      ? `?city=${encodeURIComponent(currentCityId)}`
-      : "";
-    return `${window.location.origin}${EMBED_PATH}${query}`;
+  function defaultEmbedUrl(withCity, embedPath) {
+    const path = !embedPath
+      ? EMBED_PATH
+      : embedPath === "self"
+        ? window.location.pathname
+        : embedPath;
+    const query =
+      withCity && currentCityId
+        ? `?city=${encodeURIComponent(currentCityId)}`
+        : "";
+    const hash = embedPath === "self" ? window.location.hash : "";
+    return `${window.location.origin}${path}${query}${hash}`;
   }
+
+  // Atribut dibaca dari tombol atau induk terdekat yang memilikinya
+  const attr = (el, name) =>
+    el?.closest(`[${name}]`)?.getAttribute(name) ?? null;
 
   const buildEmbedCode = (embedUrl) => `<iframe
   src="${embedUrl}"
@@ -183,11 +204,13 @@ function main() {
     );
   }
 
-  function open({ url, embedUrl } = {}) {
+  function open({ url, embedUrl, city = true, embedPath = null } = {}) {
     if (!root) build();
 
-    els.url.value = url || defaultUrl();
-    els.code.textContent = buildEmbedCode(embedUrl || defaultEmbedUrl());
+    els.url.value = url || defaultUrl(city);
+    els.code.textContent = buildEmbedCode(
+      embedUrl || defaultEmbedUrl(city, embedPath),
+    );
     setButton("link", false);
     setButton("embed", false);
 
@@ -217,6 +240,8 @@ function main() {
     open({
       url: trigger.dataset.url,
       embedUrl: trigger.dataset.embedUrl,
+      city: attr(trigger, "data-share-city") !== "off",
+      embedPath: attr(trigger, "data-embed-path"),
     });
   });
 

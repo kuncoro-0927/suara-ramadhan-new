@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Berita Baik</title>
+    <link href="./assets/css/output.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    />
+  </head>
+  <body class="bg-[#F1EBFF]">
+    <nav class="bg-kuning sticky top-0 inset-x-0 z-50">
+      <!-- Bar utama -->
+      <div
+        class="flex items-center justify-between px-4 py-4 sm:px-16 lg:justify-center md:px-16"
+      >
+        <!-- Logo (hanya mobile) -->
+        <a href="/" class="lg:hidden">
+          <img
+            src="assets/images/logo-suara-hati-3D131E.webp"
+            alt="Logo"
+            class="h-10 w-auto"
+          />
+        </a>
+
+        <!-- Menu desktop -->
+        <ul
+          class="hidden lg:flex items-center gap-16 justify-center text-sm font-medium"
+        >
+          <li><a href="#">SALAM RAMADAN</a></li>
+          <li><a href="#">CERITA RAMADAN</a></li>
+          <li><a href="#">COMMUNITIMES RAMADAN</a></li>
+        </ul>
+
+        <!-- Tombol hamburger (hanya mobile) -->
+        <button
+          id="menu-btn"
+          type="button"
+          class="lg:hidden p-2"
+          aria-label="Buka menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <!-- ikon hamburger -->
+          <svg
+            id="icon-open"
+            class="w-6 h-6"
+            fill="none"
+            stroke="#3D131E"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <!-- ikon close -->
+          <svg
+            id="icon-close"
+            class="w-6 h-6 hidden"
+            fill="none"
+            stroke="#3D131E"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menu mobile -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden absolute inset-x-0 top-full z-50 bg-white border-t border-gray-200 shadow-lg"
+      >
+        <ul
+          class="flex flex-col px-4 py-2 sm:px-16 text-sm font-semibold text-[#3D131E]"
+        >
+          <li
+            class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
+          >
+            <a href="#" class="block">SALAM RAMADAN</a>
+            <i class="bi bi-arrow-right text-lg"></i>
+          </li>
+          <li
+            class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
+          >
+            <a href="#" class="block">CERITA RAMADAN</a>
+            <i class="bi bi-arrow-right text-lg"></i>
+          </li>
+          <li
+            class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
+          >
+            <a href="#" class="block">COMMUNITIMES RAMADAN</a>
+            <i class="bi bi-arrow-right text-lg"></i>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <header class="">
+      <div class="relative h-[500px] lg:h-[395px] overflow-hidden">
+        <img
+          src="/assets/images/Rectangle 491.svg"
+          alt=""
+          class="absolute inset-0 z-0 h-full w-full object-cover"
+        />
+        <img
+          src="/assets/images/berita-baik/hero.png"
+          alt=""
+          class="absolute hidden lg:block inset-0 z-10 h-full w-full object-cover opacity-25"
+        />
+
+        <img
+          src="/assets/images/imsakiyah-mobile.png"
+          alt=""
+          class="absolute lg:hidden inset-0 z-10 h-full w-full object-cover opacity-40"
+        />
+        <div
+          class="absolute inset-y-0 inset-x-4 sm:inset-x-16 md:inset-x-16 lg:inset-x-12 xl:inset-x-16 mx-auto max-w-[1280px] z-20 flex w-fit flex-col justify-center lg:justify-start lg:flex-row items-stretch lg:items-center gap-10 lg:gap-8"
+        >
+          <!-- konten 1 (kiri) -->
+          <div class="w-fit mx-6 mt-20 lg:mt-0 lg:w-auto lg:flex-1 lg:min-w-0">
+            <h1 class="text-white text-4xl xl:text-5xl font-semibold">
+              Berita Baik <br />
+              <span class="text-kuning">#30Hari30Makna</span>
+            </h1>
+          </div>
+
+          <!-- konten 2 (kanan) -->
+          <div class="mt-auto lg:mt-0 mx-auto lg:self-end">
+            <img
+              class="block w-full max-w-[600px] h-auto"
+              src="assets/images/berita-baik/hero2.png"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="py-12">
+      <!-- ARTIKEL -->
+      <section class="px-4 sm:px-16 lg:px-12 xl:px-16 max-w-[1280px] mx-auto">
+        <div class="flex items-center gap-3">
+          <h2 class="text-lg font-medium">Artikel</h2>
+          <div class="flex border w-full"></div>
+        </div>
+
+        <div
+          data-berita
+          data-limit="8"
+          class="grid gap-6 mt-6 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <template data-berita-template>
+            <div class="flex flex-col gap-2">
+              <img
+                data-slot="gambar"
+                class="block aspect-video w-full rounded-2xl object-cover"
+                alt=""
+              />
+
+              <div class="flex flex-1 flex-col justify-between gap-2">
+                <p data-slot="judul" class="text-sm font-medium"></p>
+                <span
+                  data-slot="kategori"
+                  class="text-sm text-[#BF5B51] font-semibold"
+                ></span>
+              </div>
+            </div>
+          </template>
+        </div>
+      </section>
+
+      <!-- VIDEO -->
+
+      <section
+        class="px-4 sm:px-16 lg:px-12 xl:px-16 mt-12 max-w-[1280px] mx-auto"
+      >
+        <!-- ===== Landscape (4) ===== -->
+        <div class="flex items-center gap-3">
+          <h2 class="text-lg font-medium">Video</h2>
+          <div class="flex border w-full"></div>
+        </div>
+
+        <div
+          data-video
+          data-tipe="landscape"
+          data-limit="4"
+          class="grid gap-6 mt-6 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <template data-video-template>
+            <a data-slot="link" class="group flex flex-col gap-2">
+              <div class="relative overflow-hidden rounded-2xl bg-black">
+                <img
+                  data-slot="gambar"
+                  class="block aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  alt=""
+                />
+                <!-- ikon play (hapus blok ini kalau tidak mau) -->
+                <span
+                  class="pointer-events-none absolute left-1/2 top-1/2 flex h-10 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-[#FF0033]/90"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="h-5 w-5"
+                    fill="#fff"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="flex flex-1 flex-col justify-between gap-2">
+                <p data-slot="judul" class="text-sm font-medium"></p>
+                <!-- <span
+                  data-slot="kategori"
+                  class="text-sm text-[#BF5B51] font-semibold"
+                ></span> -->
+              </div>
+            </a>
+          </template>
+        </div>
+
+        <!-- ===== Portrait (4) ===== -->
+
+        <div
+          data-video
+          data-tipe="portrait"
+          data-limit="4"
+          class="grid grid-cols-2 gap-4 mt-6 sm:gap-6 lg:grid-cols-4"
+        >
+          <template data-video-template>
+            <a data-slot="link" class="group flex flex-col gap-2">
+              <div class="relative overflow-hidden rounded-2xl bg-black">
+                <img
+                  data-slot="gambar"
+                  class="block aspect-[9/16] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  alt=""
+                />
+                <!-- ikon play (hapus blok ini kalau tidak mau) -->
+                <span
+                  class="pointer-events-none absolute left-1/2 top-1/2 flex h-10 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-[#FF0033]/90"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="h-5 w-5"
+                    fill="#fff"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="flex flex-1 flex-col justify-between gap-2">
+                <p data-slot="judul" class="text-sm font-medium"></p>
+                <!-- <span
+                  data-slot="kategori"
+                  class="text-sm text-[#BF5B51] font-semibold"
+                ></span> -->
+              </div>
+            </a>
+          </template>
+        </div>
+      </section>
+    </main>
+    <footer class="flex flex-col text-sm">
+      <!-- pita ungu: penuh selebar layar -->
+      <div
+        class="w-full px-4 sm:px-16 lg:px-12 xl:px-16 py-5 bg-ungu-tua text-white"
+      >
+        <!-- isi: dibatasi 1380px -->
+        <div
+          class="flex flex-col w-full max-w-[1280px] mx-auto gap-y-4 md:flex-row md:gap-8 md:gap-y-0 items-start lg:items-center justify-between"
+        >
+          <ul
+            class="flex flex-wrap justify-start items-center gap-y-2 text-left"
+          >
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/redaksi"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Redaksi</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/kontak"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Kontak</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/tentangkami"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Tentang Kami</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/karir"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Karir</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a
+                href="https://www.suara.com/pages/pedomanmediasiber"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Pedoman Media Siber</a
+              >
+            </li>
+            <li
+              class="pr-4 mr-4 border-r border-white last:border-r-0 last:mr-0 last:pr-0"
+            >
+              <a href="" target="_blank" rel="noopener noreferrer">Site Map</a>
+            </li>
+          </ul>
+
+          <ul class="flex items-center gap-3">
+            <li>
+              <a
+                href="https://www.instagram.com/suaradotcom"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="bi bi-instagram text-xl leading-none"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://x.com/suaradotcom"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="bi bi-twitter-x text-xl leading-none"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://www.tiktok.com/@suaradotcom"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="bi bi-tiktok text-xl leading-none"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-white py-5 px-16 w-full text-center">
+        <span>© 2027 suara.com - All Rights Reserved.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/berita-baik/index.js"></script>
+  </body>
+</html>

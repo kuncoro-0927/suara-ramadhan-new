@@ -97,12 +97,23 @@ function tampilHalaman(kitab, dasar, total) {
 // 13 halaman, aktif 7  -> 1 … 6 7 8 … 13
 // 13 halaman, aktif 12 -> 1 2 3 4 … 10 11 12 13 (cermin dari awal)
 function daftarHalaman(aktif, jumlah) {
-  if (jumlah <= 9) return Array.from({ length: jumlah }, (_, i) => i + 1);
-  const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-  if (aktif <= 4) return [...range(1, 4), "…", ...range(jumlah - 3, jumlah)];
-  if (aktif >= jumlah - 3)
-    return [...range(1, 4), "…", ...range(jumlah - 3, jumlah)];
-  return [1, "…", aktif - 1, aktif, aktif + 1, "…", jumlah];
+  const tampil = [
+    ...new Set(
+      [1, 2, aktif, jumlah - 1, jumlah].filter((p) => p >= 1 && p <= jumlah),
+    ),
+  ].sort((a, b) => a - b);
+
+  const hasil = [];
+  tampil.forEach((p, i) => {
+    const sebelum = tampil[i - 1];
+    if (sebelum !== undefined) {
+      const selisih = p - sebelum;
+      if (selisih === 2) hasil.push(sebelum + 1);
+      else if (selisih > 2) hasil.push("…");
+    }
+    hasil.push(p);
+  });
+  return hasil;
 }
 
 const KELAS_NOMOR =

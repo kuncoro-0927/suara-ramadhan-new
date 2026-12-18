@@ -5,5 +5,5 @@ import "../countdown.js";
 import "./jadwal-sholat.js";
 import "./imsakiyah.js";
 import "./imsakiyah-download.js";
-import "./share-modal.js";
+import "../share-modal.js";
 import "./social-share.js";
