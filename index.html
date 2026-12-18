@@ -15,6 +15,22 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
     />
+
+    <!-- Ikon utama -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="./assets/images/Logo_hero.svg"
+    />
+    <!-- Fallback klasik / kompatibilitas browser lama -->
+    <link rel="icon" type="image/x-icon" href="./assets/images/Logo_hero.svg" />
+
+    <!-- Ikon iPhone/iPad -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./assets/images/Logo_hero.svg"
+    />
   </head>
   <body class="m-0 overflow-x-hidden font-sans">
     <!-- NAVBAR -->
@@ -113,9 +129,7 @@
         id="beranda"
         class="relative mt-[70px] md:mt-[50px] w-full h-full min-h-[800px] sm:min-h-[950px] md:min-h-[1200px] lg:min-h-[750px] bg-[url('/assets/images/hero_bg_mobile.jpeg')] bg-cover bg-center bg-no-repeat lg:bg-[url('/assets/images/hero_bg_desktop.svg')] md:bg-cover lg:bg-top lg:pb-15"
       >
-        <div
-          class="mx-auto flex max-w-full items-start px-10 pt-9 md:pt-[70px]"
-        >
+        <div class="mx-auto flex max-w-full items-start px-10 pt-9">
           <div class="relative mt-8 z-10 w-full text-center lg:w-[45%]">
             <img
               src="./assets/images/Logo_hero.svg"
@@ -135,6 +149,37 @@
               Kami percaya, setiap orang punya suara. Dan di balik setiap suara,
               selalu ada makna.
             </p>
+
+            <!-- Countdown -->
+            <div
+              data-countdown
+              class="mt-6 w-full lg:w-auto lg:flex-1 lg:min-w-0 flex justify-center"
+            >
+              <div
+                class="relative w-full max-w-[280px] lg:max-w-[230px] xl:max-w-[250px]"
+              >
+                <img
+                  src="/assets/images/timer.svg"
+                  alt=""
+                  class="block w-full"
+                />
+
+                <div
+                  class="absolute inset-0 text-coklat flex flex-col items-center justify-center gap-2 text-center"
+                >
+                  <span data-countdown-label class="uppercase text-sm">
+                    Memuat jadwal<br />Kota Jakarta
+                  </span>
+
+                  <span
+                    data-countdown-time
+                    role="timer"
+                    class="text-4xl lg:text-3xl font-bold tabular-nums"
+                    >--:--:--</span
+                  >
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1056,5 +1101,20 @@
         btn.setAttribute("aria-expanded", isOpen);
       });
     </script>
+
+    <!-- Countdown -->
+    <script src="assets/js/city-store.js" defer></script>
+    <script src="assets/js/countdown.js" defer></script>
+    <script src="assets/js/jadwal-imsakiyah/city-modal.js" defer></script>
+    <script src="assets/js/jadwal-imsakiyah/share-modal.js" defer></script>
+    <script src="assets/js/jadwal-imsakiyah/social-share.js" defer></script>
+    <script src="assets/js/jadwal-imsakiyah/social-share.js" defer></script>
+    <script src="assets/js/jadwal-imsakiyah/data-icons.js" defer></script>
+    <script src="assets/js/jadwal-imsakiyah/imsakiyah.js" defer></script>
+    <script
+      src="assets/js/jadwal-imsakiyah/imsakiyah-download.js"
+      defer
+    ></script>
+    <script src="assets/js/jadwal-imsakiyah/jadwal-sholat.js" defer></script>
   </body>
 </html>
