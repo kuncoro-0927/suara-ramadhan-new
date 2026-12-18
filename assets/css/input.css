@@ -36,3 +36,7 @@
 .group:hover .surah-pattern {
   opacity: 0.1;
 }
+
+html {
+  scroll-behavior: smooth;
+}
