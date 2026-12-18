@@ -94,8 +94,8 @@ function main() {
   const BTN = {
     link: {
       base: "flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg px-4 py-2 text-xs font-medium text-white transition-colors",
-      idle: "bg-ungu-tua hover:bg-ungu duration-200",
-      done: "bg-ungu-tua",
+      idle: "bg-ungu hover:opacity-90 transition-opacity duration-200",
+      done: "bg-ungu",
       idleHTML: "Salin",
     },
     embed: {
