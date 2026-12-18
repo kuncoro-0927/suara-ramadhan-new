@@ -34,102 +34,100 @@
   </head>
   <body class="m-0 overflow-x-hidden font-sans">
     <!-- NAVBAR -->
-    <header class="fixed top-0 w-full z-50 bg-kuning">
-      <nav class="top-0 inset-x-0">
-        <!-- Bar utama -->
-        <div
-          class="flex items-center justify-between px-4 py-4 sm:px-16 lg:justify-center md:px-16"
+    <nav class="bg-kuning sticky top-0 inset-x-0 z-50 shadow-md">
+      <!-- Bar utama -->
+      <div
+        class="flex items-center justify-between px-4 py-4 sm:px-16 lg:justify-center md:px-16"
+      >
+        <!-- Logo (hanya mobile) -->
+        <a href="/" class="lg:hidden">
+          <img
+            src="assets/images/logo-suara-hati-3D131E.webp"
+            alt="Logo"
+            class="h-10 w-auto"
+          />
+        </a>
+
+        <!-- Menu desktop -->
+        <ul
+          class="hidden lg:flex items-center gap-16 justify-center text-sm font-medium"
         >
-          <!-- Logo (hanya mobile) -->
-          <a href="/" class="lg:hidden">
-            <img
-              src="assets/images/logo-suara-hati-3D131E.webp"
-              alt="Logo"
-              class="h-10 w-auto"
-            />
-          </a>
+          <li><a href="#salam-ramadan">SALAM RAMADAN</a></li>
+          <li><a href="#cerita-ramadhan">CERITA RAMADAN</a></li>
+          <li><a href="#communitimes">COMMUNITIMES RAMADAN</a></li>
+        </ul>
 
-          <!-- Menu desktop -->
-          <ul
-            class="hidden lg:flex items-center gap-16 justify-center text-sm font-bold"
-          >
-            <li><a href="#salam-ramadan">SALAM RAMADHAN</a></li>
-            <li><a href="#cerita-ramadhan">CERITA RAMADHAN</a></li>
-            <li><a href="#communitimes">COMMUNITIMES RAMADHAN</a></li>
-          </ul>
-
-          <!-- Tombol hamburger (hanya mobile) -->
-          <button
-            id="menu-btn"
-            type="button"
-            class="lg:hidden p-2"
-            aria-label="Buka menu"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-          >
-            <!-- ikon hamburger -->
-            <svg
-              id="icon-open"
-              class="w-6 h-6"
-              fill="none"
-              stroke="#3D131E"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-            >
-              <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-            <!-- ikon close -->
-            <svg
-              id="icon-close"
-              class="w-6 h-6 hidden"
-              fill="none"
-              stroke="#3D131E"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-            >
-              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
-        </div>
-
-        <!-- Menu mobile -->
-        <div
-          id="mobile-menu"
-          class="hidden lg:hidden absolute inset-x-0 top-full z-50 bg-white border-t border-gray-200 shadow-lg"
+        <!-- Tombol hamburger (hanya mobile) -->
+        <button
+          id="menu-btn"
+          type="button"
+          class="lg:hidden p-2"
+          aria-label="Buka menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
         >
-          <ul
-            class="flex flex-col px-4 py-2 sm:px-16 text-sm font-semibold text-[#3D131E]"
+          <!-- ikon hamburger -->
+          <svg
+            id="icon-open"
+            class="w-6 h-6"
+            fill="none"
+            stroke="#3D131E"
+            stroke-width="2"
+            viewBox="0 0 24 24"
           >
-            <li
-              class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
-            >
-              <a href="#salam-ramadan" class="block">SALAM RAMADHAN</a>
-              <i class="bi bi-arrow-right text-lg"></i>
-            </li>
-            <li
-              class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
-            >
-              <a href="#cerita-ramadhan" class="block">CERITA RAMADHAN</a>
-              <i class="bi bi-arrow-right text-lg"></i>
-            </li>
-            <li
-              class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
-            >
-              <a href="#communitimes" class="block">COMMUNITIMES RAMADHAN</a>
-              <i class="bi bi-arrow-right text-lg"></i>
-            </li>
-          </ul>
-        </div>
-      </nav>
-    </header>
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <!-- ikon close -->
+          <svg
+            id="icon-close"
+            class="w-6 h-6 hidden"
+            fill="none"
+            stroke="#3D131E"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menu mobile -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden absolute inset-x-0 top-full z-50 bg-white border-t border-gray-200 shadow-lg"
+      >
+        <ul
+          class="flex flex-col px-4 py-2 sm:px-16 text-sm font-semibold text-[#3D131E]"
+        >
+          <li
+            class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
+          >
+            <a href="#salam-ramadan" class="block">SALAM RAMADAN</a>
+            <i class="bi bi-arrow-right text-lg"></i>
+          </li>
+          <li
+            class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
+          >
+            <a href="#cerita-ramadhan" class="block">CERITA RAMADAN</a>
+            <i class="bi bi-arrow-right text-lg"></i>
+          </li>
+          <li
+            class="py-4 border-b border-gray-100 flex items-center justify-between w-full"
+          >
+            <a href="#communitimes" class="block">COMMUNITIMES RAMADAN</a>
+            <i class="bi bi-arrow-right text-lg"></i>
+          </li>
+        </ul>
+      </div>
+    </nav>
 
     <!-- HERO SECTION -->
-    <main>
-      <section
+    <header class="">
+      <div
         id="beranda"
-        class="relative mt-[70px] md:mt-[50px] w-full h-full min-h-[800px] sm:min-h-[950px] md:min-h-[1200px] lg:min-h-[750px] bg-[url('/assets/images/hero_bg_mobile.jpeg')] bg-cover bg-center bg-no-repeat lg:bg-[url('/assets/images/hero_bg_desktop.svg')] md:bg-cover lg:bg-top lg:pb-15"
+        class="relative w-full h-full min-h-[800px] sm:min-h-[1200px] md:min-h-[1500px] lg:min-h-[750px] bg-[url('/assets/images/hero_bg_mobile.jpeg')] bg-cover bg-center bg-no-repeat lg:bg-[url('/assets/images/hero_bg_desktop.svg')] md:bg-cover lg:bg-top lg:pb-15"
       >
-        <div class="mx-auto flex max-w-full items-start px-10 pt-9">
+        <div class="mx-auto flex max-w-[1280px] items-start px-10 pt-9">
           <div class="relative mt-8 z-10 w-full text-center lg:w-[45%]">
             <img
               src="./assets/images/Logo_hero.svg"
@@ -182,15 +180,17 @@
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </header>
 
+    <main>
       <!-- ARTICLE SECTION -->
       <section
         id="article"
         class="relative z-20 -mt-[40px] px-4 lg:-mt-[108px] sm:px-16"
       >
         <div
-          class="mx-auto max-w-full rounded-[17px] bg-white px-[14px] py-[14px] md:px-[25px] md:rounded-[20px] md:pb-4 md:pt-[22px]"
+          class="mx-auto max-w-[1280px] rounded-[17px] bg-white px-[14px] py-[14px] md:px-[25px] md:rounded-[20px] md:pb-4 md:pt-[22px]"
         >
           <div
             class="grid grid-cols-2 gap-x-3 gap-y-[17px] lg:grid-cols-4 md:gap-5"
@@ -201,18 +201,18 @@
                 <img
                   src="./assets/images/article_hero_1.svg"
                   alt="Artikel Hero Ramadan 1"
-                  class="h-[105px] w-full rounded-xl object-cover md:h-[135px] lg:h-[160px] md:rounded-2xl"
+                  class="w-full rounded-xl object-cover aspect-video md:rounded-2xl"
                 />
 
                 <h3
-                  class="mt-[7px] line-clamp-3 text-[11px] font-bold leading-[1.25] text-black md:mt-[10px] md:text-xs"
+                  class="mt-2 line-clamp-3 text-sm font-medium leading-[1.25] text-black md:mt-[10px]"
                 >
                   Lorem Ipsum is simply dummy text of the printing and
                   typesetting industry...
                 </h3>
 
                 <p
-                  class="text-[10px] mt-[3px] font-semibold leading-tight text-[#BF5B51] md:text-xs"
+                  class="text-sm mt-2 font-semibold leading-tight text-[#BF5B51]"
                 >
                   News
                 </p>
@@ -225,18 +225,18 @@
                 <img
                   src="./assets/images/article_hero_2.svg"
                   alt="Artikel Ramadan 2"
-                  class="h-[105px] w-full rounded-xl object-cover md:h-[135px] lg:h-[150px] md:rounded-2xl"
+                  class="w-full rounded-xl object-cover aspect-video md:rounded-2xl"
                 />
 
                 <h3
-                  class="mt-[7px] line-clamp-3 text-[11px] font-bold leading-[1.25] text-black md:mt-[10px] md:text-xs"
+                  class="mt-2 line-clamp-3 text-sm font-medium leading-[1.25] text-black md:mt-[10px]"
                 >
                   Lorem Ipsum is simply dummy text of the printing and
                   typesetting industry...
                 </h3>
 
                 <p
-                  class="text-[10px] mt-[3px] font-semibold leading-tight text-[#BF5B51] md:text-xs"
+                  class="text-sm mt-2 font-semibold leading-tight text-[#BF5B51]"
                 >
                   Jakarta
                 </p>
@@ -249,18 +249,18 @@
                 <img
                   src="./assets/images/article_hero_3.svg"
                   alt="Artikel Ramadan 3"
-                  class="h-[105px] w-full rounded-xl object-cover md:h-[135px] lg:h-[150px] md:rounded-2xl"
+                  class="w-full rounded-xl object-cover aspect-video md:rounded-2xl"
                 />
 
                 <h3
-                  class="mt-[7px] line-clamp-3 text-[11px] font-bold leading-[1.25] text-black md:mt-[10px] md:text-xs"
+                  class="mt-2 line-clamp-3 text-sm font-medium leading-[1.25] text-black md:mt-[10px]"
                 >
                   Lorem Ipsum is simply dummy text of the printing and
                   typesetting industry...
                 </h3>
 
                 <p
-                  class="text-[10px] mt-[3px] font-semibold leading-tight text-[#BF5B51] md:text-xs"
+                  class="text-sm mt-2 font-semibold leading-tight text-[#BF5B51]"
                 >
                   Bekasi
                 </p>
@@ -273,18 +273,18 @@
                 <img
                   src="./assets/images/article_hero_4.svg"
                   alt="Artikel Ramadan 4"
-                  class="h-[105px] w-full rounded-xl object-cover md:h-[135px] lg:h-[150px] md:rounded-2xl"
+                  class="aspect-video w-full rounded-xl object-cover md:rounded-2xl"
                 />
 
                 <h3
-                  class="mt-[7px] line-clamp-3 text-[11px] font-bold leading-[1.25] text-black md:mt-[10px] md:text-xs"
+                  class="mt-2 line-clamp-3 text-sm font-medium leading-[1.25] text-black md:mt-[10px]"
                 >
                   Lorem Ipsum is simply dummy text of the printing and
                   typesetting industry...
                 </h3>
 
                 <p
-                  class="text-[10px] mt-[3px] font-semibold leading-tight text-[#BF5B51] md:text-xs"
+                  class="text-sm mt-2 font-semibold leading-tight text-[#BF5B51]"
                 >
                   Sport
                 </p>
@@ -297,12 +297,12 @@
       <!-- SALAM RAMADAN SECTION -->
       <section
         id="salam-ramadan"
-        class="relative -mt-[345px] overflow-hidden bg-[#480C70] bg-[url('/assets/images/salam_ramadan_bg.svg')] bg-[length:500px_auto] bg-repeat px-4 pb-[60px] pt-[140px] md:-mt-[405px] lg:-mt-[165px] md:bg-[length:720px_auto] sm:px-16 md:pb-[85px] md:pt-[430px] lg:pt-[210px]"
+        class="relative -mt-[380px] sm:-mt-[480px] sm:pt-[260px] lg:-mt-[165px] overflow-hidden bg-[#480C70] bg-[url('/assets/images/salam_ramadan_bg.svg')] bg-[length:500px_auto] bg-repeat px-4 pb-[60px] pt-[170px] md:bg-[length:720px_auto] sm:px-16 md:pb-[85px] md:pt-[520px] lg:pt-[210px]"
       >
         <!-- Background overlay -->
         <div class="pointer-events-none absolute inset-0 bg-[#351047]/70"></div>
 
-        <div class="relative z-10 mx-auto mt-[250px] max-w-full md:m-0">
+        <div class="relative z-10 mx-auto mt-[250px] max-w-[1280px] md:my-0">
           <!-- HEADING -->
           <div
             class="flex items-center justify-center gap-[12px] text-center text-[#DED2FF] md:gap-[20px]"
@@ -321,7 +321,7 @@
           </div>
 
           <p
-            class="mx-auto mb-[35px] mt-[17px] max-w-[850px] text-center text-[13px] font-normal leading-[1.5] text-white sm:text-base md:mb-[55px] md:mt-5 md:text-[17px]"
+            class="mx-auto mb-[35px] mt-[17px] max-w-[850px] text-center text-sm font-normal leading-[1.5] text-white sm:text-base md:mb-[55px] md:mt-5 md:text-[17px]"
           >
             Menghadirkan sapaan, ucapan, dan pesan positif selama Ramadan
             melalui berbagai kanal Suara.com. Menjadi ruang bagi brand untuk
@@ -348,7 +348,7 @@
               </div>
 
               <h3
-                class="max-w-[190px] text-[13px] font-bold leading-[1.35] md:text-base"
+                class="max-w-[190px] text-sm font-bold leading-[1.35] md:text-base"
               >
                 Time Signal<br />Ramadan
               </h3>
@@ -370,7 +370,7 @@
               </div>
 
               <h3
-                class="max-w-[190px] text-[13px] font-bold leading-[1.35] md:text-base"
+                class="max-w-[190px] text-sm font-bold leading-[1.35] md:text-base"
               >
                 Kalkulator<br />Zakat
               </h3>
@@ -392,7 +392,7 @@
               </div>
 
               <h3
-                class="max-w-[190px] text-[13px] font-bold leading-[1.35] md:text-base"
+                class="max-w-[190px] text-sm font-bold leading-[1.35] md:text-base"
               >
                 Widget<br />Doa
               </h3>
@@ -414,7 +414,7 @@
               </div>
 
               <h3
-                class="max-w-[190px] text-[13px] font-bold leading-[1.35] md:text-base"
+                class="max-w-[190px] text-sm font-bold leading-[1.35] md:text-base"
               >
                 Website Banner<br />Placement / Blocking
               </h3>
@@ -436,7 +436,7 @@
               </div>
 
               <h3
-                class="max-w-[190px] text-[13px] font-bold leading-[1.35] md:text-base"
+                class="max-w-[190px] text-sm font-bold leading-[1.35] md:text-base"
               >
                 Berita Baik<br />#30Hari30Makna
               </h3>
@@ -447,7 +447,7 @@
 
       <!-- CERITA RAMADAN SECTION -->
       <section id="cerita-ramadhan" class="bg-kuning px-4 py-16 sm:px-16">
-        <div class="mx-auto max-w-full">
+        <div class="mx-auto max-w-[1280px]">
           <!-- HEADING -->
           <div
             class="flex items-center justify-center text-[#372B3F] gap-[12px] text-center md:gap-[20px]"
@@ -850,7 +850,7 @@
 
       <!-- COMMUNITIMES RAMADHAN SECTION -->
       <section id="communitimes" class="bg-biru px-4 py-16 sm:px-16">
-        <div class="mx-auto max-w-full">
+        <div class="mx-auto max-w-[1280px]">
           <!-- HEADING -->
           <div
             class="flex items-center justify-center gap-[12px] text-center text-white md:gap-[20px]"
@@ -870,7 +870,7 @@
 
           <!-- DESCRIPTION -->
           <p
-            class="mx-auto mb-[35px] mt-[17px] max-w-[850px] text-center text-[13px] font-normal leading-[1.5] text-white sm:text-base md:mb-[55px] md:mt-5 md:text-[17px]"
+            class="mx-auto mb-[35px] mt-[17px] max-w-[850px] text-center text-sm font-normal leading-[1.5] text-white sm:text-base md:mb-[55px] md:mt-5 md:text-[17px]"
           >
             Menghadirkan Ramadan sebagai momentum untuk berkumpul, berinteraksi,
             dan membangun koneksi melalui kegiatan bersama komunitas maupun
@@ -1103,18 +1103,7 @@
     </script>
 
     <!-- Countdown -->
-    <script src="assets/js/city-store.js" defer></script>
-    <script src="assets/js/countdown.js" defer></script>
-    <script src="assets/js/jadwal-imsakiyah/city-modal.js" defer></script>
-    <script src="assets/js/jadwal-imsakiyah/share-modal.js" defer></script>
-    <script src="assets/js/jadwal-imsakiyah/social-share.js" defer></script>
-    <script src="assets/js/jadwal-imsakiyah/social-share.js" defer></script>
-    <script src="assets/js/jadwal-imsakiyah/data-icons.js" defer></script>
-    <script src="assets/js/jadwal-imsakiyah/imsakiyah.js" defer></script>
-    <script
-      src="assets/js/jadwal-imsakiyah/imsakiyah-download.js"
-      defer
-    ></script>
-    <script src="assets/js/jadwal-imsakiyah/jadwal-sholat.js" defer></script>
+
+    <script type="module" src="assets/js/countdown.js" defer></script>
   </body>
 </html>
